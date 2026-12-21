@@ -1,7 +1,6 @@
 {
   "name": "@dubium/dsa-check",
   "version": "0.10.0",
-  "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,11 +20,22 @@
       "import": "./dist/index.js"
     }
   },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
     "test": "npm run build && node --test tests/*.test.mjs",
     "dsa": "node dist/cli.js",
-    "format": "prettier --write src tests"
+    "format": "prettier --write src tests",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@microsoft/tsdoc": "0.17.1",
