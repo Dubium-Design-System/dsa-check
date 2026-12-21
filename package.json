@@ -1,0 +1,39 @@
+{
+  "name": "@dubium/dsa-check",
+  "version": "0.10.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dubium-Design-System/dsa-check.git"
+  },
+  "type": "module",
+  "description": "Локальная проверка кода по правилам DSA",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "dsa-check": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dsa": "node dist/cli.js",
+    "format": "prettier --write src tests"
+  },
+  "dependencies": {
+    "@microsoft/tsdoc": "0.17.1",
+    "@microsoft/tsdoc-config": "0.18.3",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "prettier": "3.9.9"
+  }
+}

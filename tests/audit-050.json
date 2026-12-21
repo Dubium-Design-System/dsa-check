@@ -1,0 +1,2616 @@
+[
+	{
+		"name": "S10p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S10p/view.tsx",
+		"files": { "src/components/S10p/view.tsx": "function pack(){return 9}\nexport {}" },
+		"expected": ["error", 1, 10]
+	},
+	{
+		"name": "S10n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S10n/view.tsx",
+		"files": { "src/components/S10n/view.tsx": "const pack=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S20p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S20p/view.tsx",
+		"files": { "src/components/S20p/view.tsx": "const {score:q}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S20n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S20n/view.tsx",
+		"files": { "src/components/S20n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S30p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S30p/view.tsx",
+		"files": {
+			"src/components/S30p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onFocus={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S30n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S30n/view.tsx",
+		"files": {
+			"src/components/S30n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onFocus={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S40p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S40p/view.tsx",
+		"files": { "src/components/S40p/view.tsx": "const draftMsg=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S40n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S40n/view.tsx",
+		"files": { "src/components/S40n/view.tsx": "const draftMessage=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S50p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S50p/view.tsx",
+		"files": { "src/components/S50p/view.tsx": "if(active){wait()}else pack()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S50n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S50n/view.tsx",
+		"files": { "src/components/S50n/view.tsx": "if(active){wait()}else{pack()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S60p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S60p/view.tsx",
+		"files": { "src/components/S60p/view.tsx": "[3,5].some(item=>(item>4))\nexport {}" },
+		"expected": ["error", 1, 12]
+	},
+	{
+		"name": "S60n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S60n/view.tsx",
+		"files": { "src/components/S60n/view.tsx": "[3,5].some(item=>{return item>4})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S70p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S70p/view.tsx",
+		"files": { "src/components/S70p/view.tsx": "while(total>0||locked||pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S70n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S70n/view.tsx",
+		"files": { "src/components/S70n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S80p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S80p/view.tsx",
+		"files": {
+			"src/components/S80p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\npack:number;modern:number}\ndeclare const port:IPort;\nport.pack\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S80n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S80n/view.tsx",
+		"files": {
+			"src/components/S80n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\npack:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S90p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S90p/view.tsx",
+		"files": {
+			"src/components/S90p/view.tsx": "const pack=()=>{\nconst seed=read(0)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S90n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S90n/view.tsx",
+		"files": {
+			"src/components/S90n/view.tsx": "const pack=()=>{\nconst seed=read(0)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R10p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R10p/view.tsx",
+		"files": {
+			"src/components/R10p/view.tsx": "const Tile0=()=>{return <aside/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 41]
+	},
+	{
+		"name": "R10n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R10n/view.tsx",
+		"files": {
+			"src/components/R10n/view.tsx": "const Tile0=()=>{return <aside/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R20p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R20p/view.tsx",
+		"files": {
+			"src/components/R20p/view.tsx": "const key=\"displayName\";const Tile0=()=>{return <aside/>};Tile0[key]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 70]
+	},
+	{
+		"name": "R20n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R20n/view.tsx",
+		"files": {
+			"src/components/R20n/view.tsx": "const key=\"displayName\";const Tile0=()=>{return <aside/>};Tile0[key]=\"Tile0\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R30p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R30p/view.tsx",
+		"files": { "src/components/R30p/view.tsx": "const Tile0=()=><aside/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R30n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R30n/view.tsx",
+		"files": { "src/components/R30n/view.tsx": "const Tile0=()=>{return <aside/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R40p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R40p/view.tsx",
+		"files": { "src/components/R40p/view.tsx": "const part=<p>{live?(ready?0:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R40n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R40n/view.tsx",
+		"files": { "src/components/R40n/view.tsx": "const part=<p>{live?0:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R50p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R50p/view.tsx",
+		"files": { "src/components/R50p/view.tsx": "const part=<div onFocus={()=>{start();stop()}}/>\nexport {}" },
+		"expected": ["warning", 1, 26]
+	},
+	{
+		"name": "R50n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R50n/view.tsx",
+		"files": { "src/components/R50n/view.tsx": "const part=<div onFocus={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R60p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R60p/view.tsx",
+		"files": {
+			"src/components/R60p/view.tsx": "const Tile0=()=>{return <aside/>};export default Tile0\nexport {}"
+		},
+		"expected": ["error", 1, 35]
+	},
+	{
+		"name": "R60n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R60n/view.tsx",
+		"files": { "src/components/R60n/view.tsx": "const Tile0=()=>{return <aside/>};export {Tile0}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R70p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R70p/view.tsx",
+		"files": {
+			"src/components/R70p/view.tsx": "import {memo as wrap} from \"react\";wrap(()=><aside/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 36]
+	},
+	{
+		"name": "R70n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R70n/view.tsx",
+		"files": {
+			"src/components/R70n/view.tsx": "import {memo as wrap} from \"react\";const Tile0=wrap(()=><aside/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R80p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R80p/view.tsx",
+		"files": { "src/components/R80p/view.tsx": "const part=<main><aside/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R80n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R80n/view.tsx",
+		"files": { "src/components/R80n/view.tsx": "const part=<main><aside/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D10p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D10p/view.tsx",
+		"files": { "src/components/D10p/view.tsx": "interface Tile0{}\nexport {}" },
+		"expected": ["error", 1, 11]
+	},
+	{
+		"name": "D10n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D10n/view.tsx",
+		"files": { "src/components/D10n/view.tsx": "interface ITile0{}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D20p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D20p/types.ts",
+		"files": {
+			"src/data/D20p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"stamp\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D20n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D20n/types.ts",
+		"files": {
+			"src/data/D20n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=number\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D30p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D30p/report.store.ts",
+		"files": {
+			"src/data/D30p/report.store.ts": "type TTile0Dto={key:string};class ReportStore{public read():TTile0Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D30n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D30n/report.store.ts",
+		"files": {
+			"src/data/D30n/report.store.ts": "type TTile0Dto={key:string};class ReportStore{private read():TTile0Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D40p",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D40p/ledger.vm.ts",
+		"files": { "src/data/D40p/ledger.vm.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D40n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D40n/model/ledger.vm.ts",
+		"files": { "src/data/D40n/model/ledger.vm.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D50p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D50p/view.tsx",
+		"files": { "src/components/D50p/view.tsx": "fetch(\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D50n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D50n/view.tsx",
+		"files": { "src/components/D50n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A10p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A10p/index.ts",
+		"files": {
+			"src/data/A10p/index.ts": "import type {IFlag} from \"../../pages/A10p/index\"\nexport {}",
+			"src/pages/A10p/index.ts": "export interface IFlag{}",
+			"src/shared/A10p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A10n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A10n/index.ts",
+		"files": {
+			"src/data/A10n/index.ts": "import type {IFlag} from \"../../shared/A10n/index\"\nexport {}",
+			"src/pages/A10n/index.ts": "export interface IFlag{}",
+			"src/shared/A10n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A20p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A20p/b.ts",
+		"files": {
+			"src/shared/A20p/b.ts": "import \"./a\"\nexport {}",
+			"src/shared/A20p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 8]
+	},
+	{
+		"name": "A20n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A20n/b.ts",
+		"files": {
+			"src/shared/A20n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A20n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A30p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A30p/use.ts",
+		"files": {
+			"src/components/A30p/use.ts": "import type {IFlag} from \"../../shared/A30p/private\"\nexport {}",
+			"src/shared/A30p/index.ts": "export * from \"./private\"",
+			"src/shared/A30p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A30n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A30n/use.ts",
+		"files": {
+			"src/components/A30n/use.ts": "import type {IFlag} from \"../../shared/A30n/index\"\nexport {}",
+			"src/shared/A30n/index.ts": "export * from \"./private\"",
+			"src/shared/A30n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T10p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T10p/view.tsx",
+		"files": { "src/components/T10p/view.tsx": "/** Read aside. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T10n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T10n/view.tsx",
+		"files": { "src/components/T10n/view.tsx": "/**\n * Read aside.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T20p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T20p/view.tsx",
+		"files": { "src/components/T20p/view.tsx": "/**\n * @weird0 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T20n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T20n/view.tsx",
+		"files": { "src/components/T20n/view.tsx": "/**\n * @remarks Some 0.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S11p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S11p/view.tsx",
+		"files": { "src/components/S11p/view.tsx": "function mark(){return 9}\nexport {}" },
+		"expected": ["error", 1, 10]
+	},
+	{
+		"name": "S11n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S11n/view.tsx",
+		"files": { "src/components/S11n/view.tsx": "const mark=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S21p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S21p/view.tsx",
+		"files": { "src/components/S21p/view.tsx": "const {score:j}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S21n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S21n/view.tsx",
+		"files": { "src/components/S21n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S31p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S31p/view.tsx",
+		"files": {
+			"src/components/S31p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onInput={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S31n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S31n/view.tsx",
+		"files": {
+			"src/components/S31n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onInput={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S41p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S41p/view.tsx",
+		"files": { "src/components/S41p/view.tsx": "const itemQty=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S41n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S41n/view.tsx",
+		"files": { "src/components/S41n/view.tsx": "const itemQuantity=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S51p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S51p/view.tsx",
+		"files": { "src/components/S51p/view.tsx": "if(active){wait()}else mark()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S51n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S51n/view.tsx",
+		"files": { "src/components/S51n/view.tsx": "if(active){wait()}else{mark()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S61p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S61p/view.tsx",
+		"files": { "src/components/S61p/view.tsx": "[3,5].every(item=>(item>4))\nexport {}" },
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S61n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S61n/view.tsx",
+		"files": { "src/components/S61n/view.tsx": "[3,5].every(item=>{return item>4})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S71p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S71p/view.tsx",
+		"files": { "src/components/S71p/view.tsx": "while(total>1&&locked&&pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S71n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S71n/view.tsx",
+		"files": { "src/components/S71n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S81p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S81p/view.tsx",
+		"files": {
+			"src/components/S81p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nmark:number;modern:number}\ndeclare const port:IPort;\nport[\"mark\"]\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S81n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S81n/view.tsx",
+		"files": {
+			"src/components/S81n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nmark:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S91p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S91p/view.tsx",
+		"files": {
+			"src/components/S91p/view.tsx": "const mark=()=>{\nconst seed=read(1)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S91n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S91n/view.tsx",
+		"files": {
+			"src/components/S91n/view.tsx": "const mark=()=>{\nconst seed=read(1)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R11p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R11p/view.tsx",
+		"files": {
+			"src/components/R11p/view.tsx": "const Tile1=()=>{return <nav/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 39]
+	},
+	{
+		"name": "R11n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R11n/view.tsx",
+		"files": {
+			"src/components/R11n/view.tsx": "const Tile1=()=>{return <nav/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R21p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R21p/view.tsx",
+		"files": {
+			"src/components/R21p/view.tsx": "const Tile1=()=>{return <nav/>};Tile1[\"displayName\"]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 54]
+	},
+	{
+		"name": "R21n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R21n/view.tsx",
+		"files": {
+			"src/components/R21n/view.tsx": "const Tile1=()=>{return <nav/>};Tile1[\"displayName\"]=\"Tile1\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R31p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R31p/view.tsx",
+		"files": { "src/components/R31p/view.tsx": "const Tile1=()=><nav/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R31n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R31n/view.tsx",
+		"files": { "src/components/R31n/view.tsx": "const Tile1=()=>{return <nav/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R41p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R41p/view.tsx",
+		"files": { "src/components/R41p/view.tsx": "const part=<p>{live?(ready?1:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R41n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R41n/view.tsx",
+		"files": { "src/components/R41n/view.tsx": "const part=<p>{live?1:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R51p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R51p/view.tsx",
+		"files": { "src/components/R51p/view.tsx": "const part=<div onInput={()=>{if(on){run()}}}/>\nexport {}" },
+		"expected": ["warning", 1, 26]
+	},
+	{
+		"name": "R51n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R51n/view.tsx",
+		"files": { "src/components/R51n/view.tsx": "const part=<div onInput={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R61p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R61p/view.tsx",
+		"files": {
+			"src/components/R61p/view.tsx": "const Tile1=()=>{return <nav/>};export default Tile1\nexport {}"
+		},
+		"expected": ["error", 1, 33]
+	},
+	{
+		"name": "R61n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R61n/view.tsx",
+		"files": { "src/components/R61n/view.tsx": "const Tile1=()=>{return <nav/>};export {Tile1}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R71p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R71p/view.tsx",
+		"files": {
+			"src/components/R71p/view.tsx": "import {forwardRef as wrap} from \"react\";wrap(()=><nav/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 42]
+	},
+	{
+		"name": "R71n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R71n/view.tsx",
+		"files": {
+			"src/components/R71n/view.tsx": "import {forwardRef as wrap} from \"react\";const Tile1=wrap(()=><nav/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R81p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R81p/view.tsx",
+		"files": { "src/components/R81p/view.tsx": "const part=<main><nav/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R81n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R81n/view.tsx",
+		"files": { "src/components/R81n/view.tsx": "const part=<main><nav/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D11p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D11p/view.tsx",
+		"files": { "src/components/D11p/view.tsx": "type Tile1=string\nexport {}" },
+		"expected": ["error", 1, 6]
+	},
+	{
+		"name": "D11n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D11n/view.tsx",
+		"files": { "src/components/D11n/view.tsx": "type TTile1=string\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D21p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D21p/types.ts",
+		"files": {
+			"src/data/D21p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"state\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D21n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D21n/types.ts",
+		"files": {
+			"src/data/D21n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=string\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D31p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D31p/report.store.ts",
+		"files": {
+			"src/data/D31p/report.store.ts": "type TTile1Dto={key:string};class ReportStore{public read():TTile1Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D31n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D31n/report.store.ts",
+		"files": {
+			"src/data/D31n/report.store.ts": "type TTile1Dto={key:string};class ReportStore{private read():TTile1Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D41p",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D41p/ledger.mock.ts",
+		"files": { "src/data/D41p/ledger.mock.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D41n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D41n/mock/ledger.mock.ts",
+		"files": { "src/data/D41n/mock/ledger.mock.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D51p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D51p/view.tsx",
+		"files": { "src/components/D51p/view.tsx": "window.fetch(\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D51n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D51n/view.tsx",
+		"files": { "src/components/D51n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A11p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A11p/index.ts",
+		"files": {
+			"src/data/A11p/index.ts": "export type {IFlag} from \"../../pages/A11p/index\"\nexport {}",
+			"src/pages/A11p/index.ts": "export interface IFlag{}",
+			"src/shared/A11p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A11n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A11n/index.ts",
+		"files": {
+			"src/data/A11n/index.ts": "export type {IFlag} from \"../../shared/A11n/index\"\nexport {}",
+			"src/pages/A11n/index.ts": "export interface IFlag{}",
+			"src/shared/A11n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A21p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A21p/b.ts",
+		"files": {
+			"src/shared/A21p/b.ts": "import(\"./a\")\nexport {}",
+			"src/shared/A21p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 8]
+	},
+	{
+		"name": "A21n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A21n/b.ts",
+		"files": {
+			"src/shared/A21n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A21n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A31p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A31p/use.ts",
+		"files": {
+			"src/components/A31p/use.ts": "export type {IFlag} from \"../../shared/A31p/private\"\nexport {}",
+			"src/shared/A31p/index.ts": "export * from \"./private\"",
+			"src/shared/A31p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A31n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A31n/use.ts",
+		"files": {
+			"src/components/A31n/use.ts": "export type {IFlag} from \"../../shared/A31n/index\"\nexport {}",
+			"src/shared/A31n/index.ts": "export * from \"./private\"",
+			"src/shared/A31n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T11p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T11p/view.tsx",
+		"files": { "src/components/T11p/view.tsx": "/** Read nav. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T11n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T11n/view.tsx",
+		"files": { "src/components/T11n/view.tsx": "/**\n * Read nav.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T21p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T21p/view.tsx",
+		"files": { "src/components/T21p/view.tsx": "/**\n * @weird1 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T21n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T21n/view.tsx",
+		"files": { "src/components/T21n/view.tsx": "/**\n * @remarks Some 1.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S12p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S12p/view.tsx",
+		"files": { "src/components/S12p/view.tsx": "let reset=()=>9\nexport {}" },
+		"expected": ["error", 1, 5]
+	},
+	{
+		"name": "S12n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S12n/view.tsx",
+		"files": { "src/components/S12n/view.tsx": "const reset=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S22p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S22p/view.tsx",
+		"files": { "src/components/S22p/view.tsx": "const {score:w}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S22n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S22n/view.tsx",
+		"files": { "src/components/S22n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S32p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S32p/view.tsx",
+		"files": {
+			"src/components/S32p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onWheel={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S32n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S32n/view.tsx",
+		"files": {
+			"src/components/S32n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onWheel={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S42p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S42p/view.tsx",
+		"files": { "src/components/S42p/view.tsx": "const nextBtn=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S42n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S42n/view.tsx",
+		"files": { "src/components/S42n/view.tsx": "const nextButton=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S52p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S52p/view.tsx",
+		"files": { "src/components/S52p/view.tsx": "if(active){wait()}else reset()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S52n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S52n/view.tsx",
+		"files": { "src/components/S52n/view.tsx": "if(active){wait()}else{reset()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S62p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S62p/view.tsx",
+		"files": { "src/components/S62p/view.tsx": "[3,5].find(item=>(item>4))\nexport {}" },
+		"expected": ["error", 1, 12]
+	},
+	{
+		"name": "S62n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S62n/view.tsx",
+		"files": { "src/components/S62n/view.tsx": "[3,5].find(item=>{return item>4})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S72p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S72p/view.tsx",
+		"files": { "src/components/S72p/view.tsx": "while(total>2||locked||pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S72n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S72n/view.tsx",
+		"files": { "src/components/S72n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S82p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S82p/view.tsx",
+		"files": {
+			"src/components/S82p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nreset:number;modern:number}\ndeclare const port:IPort;\nport.reset\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S82n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S82n/view.tsx",
+		"files": {
+			"src/components/S82n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nreset:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S92p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S92p/view.tsx",
+		"files": {
+			"src/components/S92p/view.tsx": "const reset=()=>{\nconst seed=read(2)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S92n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S92n/view.tsx",
+		"files": {
+			"src/components/S92n/view.tsx": "const reset=()=>{\nconst seed=read(2)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+
+	{
+		"name": "R12p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R12p/view.tsx",
+		"files": {
+			"src/components/R12p/view.tsx": "const Tile2=()=>{return <mark/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 40]
+	},
+	{
+		"name": "R12n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R12n/view.tsx",
+		"files": {
+			"src/components/R12n/view.tsx": "const Tile2=()=>{return <mark/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R22p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R22p/view.tsx",
+		"files": {
+			"src/components/R22p/view.tsx": "const key=\"displayName\";const Tile2=()=>{return <mark/>};Tile2[key]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 69]
+	},
+	{
+		"name": "R22n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R22n/view.tsx",
+		"files": {
+			"src/components/R22n/view.tsx": "const key=\"displayName\";const Tile2=()=>{return <mark/>};Tile2[key]=\"Tile2\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R32p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R32p/view.tsx",
+		"files": { "src/components/R32p/view.tsx": "const Tile2=()=><mark/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R32n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R32n/view.tsx",
+		"files": { "src/components/R32n/view.tsx": "const Tile2=()=>{return <mark/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R42p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R42p/view.tsx",
+		"files": { "src/components/R42p/view.tsx": "const part=<p>{live?(ready?2:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R42n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R42n/view.tsx",
+		"files": { "src/components/R42n/view.tsx": "const part=<p>{live?2:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R52p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R52p/view.tsx",
+		"files": {
+			"src/components/R52p/view.tsx": "const part=<div onWheel={()=>{ready?run():stop()}}/>\nexport {}"
+		},
+		"expected": ["warning", 1, 26]
+	},
+	{
+		"name": "R52n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R52n/view.tsx",
+		"files": { "src/components/R52n/view.tsx": "const part=<div onWheel={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R62p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R62p/view.tsx",
+		"files": {
+			"src/components/R62p/view.tsx": "const Tile2=()=>{return <mark/>};export default Tile2\nexport {}"
+		},
+		"expected": ["error", 1, 34]
+	},
+	{
+		"name": "R62n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R62n/view.tsx",
+		"files": { "src/components/R62n/view.tsx": "const Tile2=()=>{return <mark/>};export {Tile2}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R72p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R72p/view.tsx",
+		"files": {
+			"src/components/R72p/view.tsx": "import {memo as wrap} from \"react\";wrap(()=><mark/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 36]
+	},
+	{
+		"name": "R72n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R72n/view.tsx",
+		"files": {
+			"src/components/R72n/view.tsx": "import {memo as wrap} from \"react\";const Tile2=wrap(()=><mark/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R82p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R82p/view.tsx",
+		"files": { "src/components/R82p/view.tsx": "const part=<main><mark/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R82n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R82n/view.tsx",
+		"files": { "src/components/R82n/view.tsx": "const part=<main><mark/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D12p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D12p/view.tsx",
+		"files": { "src/components/D12p/view.tsx": "enum Tile2{}\nexport {}" },
+		"expected": ["error", 1, 6]
+	},
+	{
+		"name": "D12n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D12n/view.tsx",
+		"files": { "src/components/D12n/view.tsx": "enum ETile2{}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D22p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D22p/types.ts",
+		"files": {
+			"src/data/D22p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"stamp\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D22n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D22n/types.ts",
+		"files": {
+			"src/data/D22n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=number\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D32p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D32p/report.store.ts",
+		"files": {
+			"src/data/D32p/report.store.ts": "type TTile2Dto={key:string};class ReportStore{public read():TTile2Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D32n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D32n/report.store.ts",
+		"files": {
+			"src/data/D32n/report.store.ts": "type TTile2Dto={key:string};class ReportStore{private read():TTile2Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D42p",
+		"rule": "DSA-DATA-004",
+		"file": "src/components/D42p/ledger.api.ts",
+		"files": { "src/components/D42p/ledger.api.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D42n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D42n/ledger.api.ts",
+		"files": { "src/data/D42n/ledger.api.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D52p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D52p/view.tsx",
+		"files": { "src/components/D52p/view.tsx": "globalThis.fetch(\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D52n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D52n/view.tsx",
+		"files": { "src/components/D52n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A12p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A12p/index.ts",
+		"files": {
+			"src/data/A12p/index.ts": "export type {IFlag as ISlot} from \"../../pages/A12p/index\"\nexport {}",
+			"src/pages/A12p/index.ts": "export interface IFlag{}",
+			"src/shared/A12p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 35]
+	},
+	{
+		"name": "A12n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A12n/index.ts",
+		"files": {
+			"src/data/A12n/index.ts": "export type {IFlag as ISlot} from \"../../shared/A12n/index\"\nexport {}",
+			"src/pages/A12n/index.ts": "export interface IFlag{}",
+			"src/shared/A12n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A22p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A22p/b.ts",
+		"files": {
+			"src/shared/A22p/b.ts": "import type {IFlag} from \"./a\"\nexport {}",
+			"src/shared/A22p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A22n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A22n/b.ts",
+		"files": {
+			"src/shared/A22n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A22n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A32p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A32p/use.ts",
+		"files": {
+			"src/components/A32p/use.ts": "export type {IFlag as ISlot} from \"../../shared/A32p/private\"\nexport {}",
+			"src/shared/A32p/index.ts": "export * from \"./private\"",
+			"src/shared/A32p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 35]
+	},
+	{
+		"name": "A32n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A32n/use.ts",
+		"files": {
+			"src/components/A32n/use.ts": "export type {IFlag as ISlot} from \"../../shared/A32n/index\"\nexport {}",
+			"src/shared/A32n/index.ts": "export * from \"./private\"",
+			"src/shared/A32n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T12p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T12p/view.tsx",
+		"files": { "src/components/T12p/view.tsx": "/** Read mark. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T12n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T12n/view.tsx",
+		"files": { "src/components/T12n/view.tsx": "/**\n * Read mark.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T22p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T22p/view.tsx",
+		"files": { "src/components/T22p/view.tsx": "/**\n * @weird2 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T22n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T22n/view.tsx",
+		"files": { "src/components/T22n/view.tsx": "/**\n * @remarks Some 2.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S13p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S13p/view.tsx",
+		"files": { "src/components/S13p/view.tsx": "var emit=()=>9\nexport {}" },
+		"expected": ["error", 1, 5]
+	},
+	{
+		"name": "S13n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S13n/view.tsx",
+		"files": { "src/components/S13n/view.tsx": "const emit=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S23p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S23p/view.tsx",
+		"files": { "src/components/S23p/view.tsx": "const {score:b}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S23n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S23n/view.tsx",
+		"files": { "src/components/S23n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S33p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S33p/view.tsx",
+		"files": {
+			"src/components/S33p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onBlur={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S33n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S33n/view.tsx",
+		"files": {
+			"src/components/S33n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onBlur={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S43p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S43p/view.tsx",
+		"files": { "src/components/S43p/view.tsx": "const rowIdx=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S43n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S43n/view.tsx",
+		"files": { "src/components/S43n/view.tsx": "const rowIndex=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S53p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S53p/view.tsx",
+		"files": { "src/components/S53p/view.tsx": "if(active){wait()}else emit()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S53n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S53n/view.tsx",
+		"files": { "src/components/S53n/view.tsx": "if(active){wait()}else{emit()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S63p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S63p/view.tsx",
+		"files": { "src/components/S63p/view.tsx": "[3,5].filter(item=>(item>4))\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S63n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S63n/view.tsx",
+		"files": { "src/components/S63n/view.tsx": "[3,5].filter(item=>{return item>4})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S73p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S73p/view.tsx",
+		"files": { "src/components/S73p/view.tsx": "while(total>3&&locked&&pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S73n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S73n/view.tsx",
+		"files": { "src/components/S73n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S83p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S83p/view.tsx",
+		"files": {
+			"src/components/S83p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nemit:number;modern:number}\ndeclare const port:IPort;\nport[\"emit\"]\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S83n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S83n/view.tsx",
+		"files": {
+			"src/components/S83n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\nemit:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S93p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S93p/view.tsx",
+		"files": {
+			"src/components/S93p/view.tsx": "const emit=()=>{\nconst seed=read(3)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S93n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S93n/view.tsx",
+		"files": {
+			"src/components/S93n/view.tsx": "const emit=()=>{\nconst seed=read(3)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R13p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R13p/view.tsx",
+		"files": {
+			"src/components/R13p/view.tsx": "const Tile3=()=>{return <output/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 42]
+	},
+	{
+		"name": "R13n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R13n/view.tsx",
+		"files": {
+			"src/components/R13n/view.tsx": "const Tile3=()=>{return <output/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R23p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R23p/view.tsx",
+		"files": {
+			"src/components/R23p/view.tsx": "const Tile3=()=>{return <output/>};Tile3[\"displayName\"]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 57]
+	},
+	{
+		"name": "R23n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R23n/view.tsx",
+		"files": {
+			"src/components/R23n/view.tsx": "const Tile3=()=>{return <output/>};Tile3[\"displayName\"]=\"Tile3\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R33p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R33p/view.tsx",
+		"files": { "src/components/R33p/view.tsx": "const Tile3=()=><output/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R33n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R33n/view.tsx",
+		"files": { "src/components/R33n/view.tsx": "const Tile3=()=>{return <output/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R43p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R43p/view.tsx",
+		"files": { "src/components/R43p/view.tsx": "const part=<p>{live?(ready?3:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R43n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R43n/view.tsx",
+		"files": { "src/components/R43n/view.tsx": "const part=<p>{live?3:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R53p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R53p/view.tsx",
+		"files": {
+			"src/components/R53p/view.tsx": "const part=<div onBlur={()=>{run().then(done)}}/>\nexport {}"
+		},
+		"expected": ["warning", 1, 25]
+	},
+	{
+		"name": "R53n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R53n/view.tsx",
+		"files": { "src/components/R53n/view.tsx": "const part=<div onBlur={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R63p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R63p/view.tsx",
+		"files": {
+			"src/components/R63p/view.tsx": "const Tile3=()=>{return <output/>};export default Tile3\nexport {}"
+		},
+		"expected": ["error", 1, 36]
+	},
+	{
+		"name": "R63n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R63n/view.tsx",
+		"files": {
+			"src/components/R63n/view.tsx": "const Tile3=()=>{return <output/>};export {Tile3}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R73p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R73p/view.tsx",
+		"files": {
+			"src/components/R73p/view.tsx": "import {memo as wrap} from \"react\";wrap(()=><output/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 36]
+	},
+	{
+		"name": "R73n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R73n/view.tsx",
+		"files": {
+			"src/components/R73n/view.tsx": "import {memo as wrap} from \"react\";const Tile3=wrap(()=><output/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R83p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R83p/view.tsx",
+		"files": { "src/components/R83p/view.tsx": "const part=<main><output/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R83n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R83n/view.tsx",
+		"files": { "src/components/R83n/view.tsx": "const part=<main><output/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D13p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D13p/view.tsx",
+		"files": { "src/components/D13p/view.tsx": "interface Tile3{}\nexport {}" },
+		"expected": ["error", 1, 11]
+	},
+	{
+		"name": "D13n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D13n/view.tsx",
+		"files": { "src/components/D13n/view.tsx": "interface ITile3{}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D23p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D23p/types.ts",
+		"files": {
+			"src/data/D23p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"state\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D23n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D23n/types.ts",
+		"files": {
+			"src/data/D23n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=string\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D33p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D33p/report.store.ts",
+		"files": {
+			"src/data/D33p/report.store.ts": "type TTile3Dto={key:string};class ReportStore{public read():TTile3Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D33n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D33n/report.store.ts",
+		"files": {
+			"src/data/D33n/report.store.ts": "type TTile3Dto={key:string};class ReportStore{private read():TTile3Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D43p",
+		"rule": "DSA-DATA-004",
+		"file": "src/components/D43p/ledger.store.ts",
+		"files": { "src/components/D43p/ledger.store.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D43n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D43n/ledger.store.ts",
+		"files": { "src/data/D43n/ledger.store.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D53p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D53p/view.tsx",
+		"files": { "src/components/D53p/view.tsx": "self.fetch(\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D53n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D53n/view.tsx",
+		"files": { "src/components/D53n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A13p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A13p/index.ts",
+		"files": {
+			"src/data/A13p/index.ts": "import type {IFlag as ISlot} from \"../../pages/A13p/index\"\nexport {}",
+			"src/pages/A13p/index.ts": "export interface IFlag{}",
+			"src/shared/A13p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 35]
+	},
+	{
+		"name": "A13n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A13n/index.ts",
+		"files": {
+			"src/data/A13n/index.ts": "import type {IFlag as ISlot} from \"../../shared/A13n/index\"\nexport {}",
+			"src/pages/A13n/index.ts": "export interface IFlag{}",
+			"src/shared/A13n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A23p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A23p/b.ts",
+		"files": {
+			"src/shared/A23p/b.ts": "export * from \"./a\"\nexport {}",
+			"src/shared/A23p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 15]
+	},
+	{
+		"name": "A23n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A23n/b.ts",
+		"files": {
+			"src/shared/A23n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A23n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A33p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A33p/use.ts",
+		"files": {
+			"src/components/A33p/use.ts": "import type {IFlag as ISlot} from \"../../shared/A33p/private\"\nexport {}",
+			"src/shared/A33p/index.ts": "export * from \"./private\"",
+			"src/shared/A33p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 35]
+	},
+	{
+		"name": "A33n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A33n/use.ts",
+		"files": {
+			"src/components/A33n/use.ts": "import type {IFlag as ISlot} from \"../../shared/A33n/index\"\nexport {}",
+			"src/shared/A33n/index.ts": "export * from \"./private\"",
+			"src/shared/A33n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T13p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T13p/view.tsx",
+		"files": { "src/components/T13p/view.tsx": "/** Read output. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T13n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T13n/view.tsx",
+		"files": { "src/components/T13n/view.tsx": "/**\n * Read output.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T23p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T23p/view.tsx",
+		"files": { "src/components/T23p/view.tsx": "/**\n * @weird3 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T23n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T23n/view.tsx",
+		"files": { "src/components/T23n/view.tsx": "/**\n * @remarks Some 3.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S14p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S14p/view.tsx",
+		"files": { "src/components/S14p/view.tsx": "let count=()=>9\nexport {}" },
+		"expected": ["error", 1, 5]
+	},
+	{
+		"name": "S14n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S14n/view.tsx",
+		"files": { "src/components/S14n/view.tsx": "const count=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S24p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S24p/view.tsx",
+		"files": { "src/components/S24p/view.tsx": "const {score:z}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S24n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S24n/view.tsx",
+		"files": { "src/components/S24n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S34p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S34p/view.tsx",
+		"files": {
+			"src/components/S34p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onDrop={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S34n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S34n/view.tsx",
+		"files": {
+			"src/components/S34n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onDrop={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S44p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S44p/view.tsx",
+		"files": { "src/components/S44p/view.tsx": "const panelBg=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S44n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S44n/view.tsx",
+		"files": { "src/components/S44n/view.tsx": "const panelBackground=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S54p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S54p/view.tsx",
+		"files": { "src/components/S54p/view.tsx": "if(active){wait()}else count()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S54n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S54n/view.tsx",
+		"files": { "src/components/S54n/view.tsx": "if(active){wait()}else{count()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S64p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S64p/view.tsx",
+		"files": { "src/components/S64p/view.tsx": "[3,5].map(item=>(item+2))\nexport {}" },
+		"expected": ["error", 1, 11]
+	},
+	{
+		"name": "S64n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S64n/view.tsx",
+		"files": { "src/components/S64n/view.tsx": "[3,5].map(item=>{return item+2})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S74p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S74p/view.tsx",
+		"files": { "src/components/S74p/view.tsx": "while(total>4||locked||pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S74n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S74n/view.tsx",
+		"files": { "src/components/S74n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S84p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S84p/view.tsx",
+		"files": {
+			"src/components/S84p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\ncount:number;modern:number}\ndeclare const port:IPort;\nport.count\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S84n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S84n/view.tsx",
+		"files": {
+			"src/components/S84n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\ncount:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S94p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S94p/view.tsx",
+		"files": {
+			"src/components/S94p/view.tsx": "const count=()=>{\nconst seed=read(4)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S94n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S94n/view.tsx",
+		"files": {
+			"src/components/S94n/view.tsx": "const count=()=>{\nconst seed=read(4)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R14p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R14p/view.tsx",
+		"files": {
+			"src/components/R14p/view.tsx": "const Tile4=()=>{return <footer/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 42]
+	},
+	{
+		"name": "R14n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R14n/view.tsx",
+		"files": {
+			"src/components/R14n/view.tsx": "const Tile4=()=>{return <footer/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R24p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R24p/view.tsx",
+		"files": {
+			"src/components/R24p/view.tsx": "const key=\"displayName\";const Tile4=()=>{return <footer/>};Tile4[key]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 71]
+	},
+	{
+		"name": "R24n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R24n/view.tsx",
+		"files": {
+			"src/components/R24n/view.tsx": "const key=\"displayName\";const Tile4=()=>{return <footer/>};Tile4[key]=\"Tile4\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R34p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R34p/view.tsx",
+		"files": { "src/components/R34p/view.tsx": "const Tile4=()=><footer/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R34n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R34n/view.tsx",
+		"files": { "src/components/R34n/view.tsx": "const Tile4=()=>{return <footer/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R44p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R44p/view.tsx",
+		"files": { "src/components/R44p/view.tsx": "const part=<p>{live?(ready?4:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R44n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R44n/view.tsx",
+		"files": { "src/components/R44n/view.tsx": "const part=<p>{live?4:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R54p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R54p/view.tsx",
+		"files": { "src/components/R54p/view.tsx": "const part=<div onDrop={()=>{send();reset()}}/>\nexport {}" },
+		"expected": ["warning", 1, 25]
+	},
+	{
+		"name": "R54n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R54n/view.tsx",
+		"files": { "src/components/R54n/view.tsx": "const part=<div onDrop={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R64p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R64p/view.tsx",
+		"files": {
+			"src/components/R64p/view.tsx": "const Tile4=()=>{return <footer/>};export default Tile4\nexport {}"
+		},
+		"expected": ["error", 1, 36]
+	},
+	{
+		"name": "R64n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R64n/view.tsx",
+		"files": {
+			"src/components/R64n/view.tsx": "const Tile4=()=>{return <footer/>};export {Tile4}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R74p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R74p/view.tsx",
+		"files": {
+			"src/components/R74p/view.tsx": "import {forwardRef as wrap} from \"react\";wrap(()=><footer/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 42]
+	},
+	{
+		"name": "R74n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R74n/view.tsx",
+		"files": {
+			"src/components/R74n/view.tsx": "import {forwardRef as wrap} from \"react\";const Tile4=wrap(()=><footer/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R84p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R84p/view.tsx",
+		"files": { "src/components/R84p/view.tsx": "const part=<main><footer/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R84n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R84n/view.tsx",
+		"files": { "src/components/R84n/view.tsx": "const part=<main><footer/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+
+	{
+		"name": "D14p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D14p/view.tsx",
+		"files": { "src/components/D14p/view.tsx": "type Tile4=string\nexport {}" },
+		"expected": ["error", 1, 6]
+	},
+	{
+		"name": "D14n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D14n/view.tsx",
+		"files": { "src/components/D14n/view.tsx": "type TTile4=string\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D24p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D24p/types.ts",
+		"files": {
+			"src/data/D24p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"stamp\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D24n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D24n/types.ts",
+		"files": {
+			"src/data/D24n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=number\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D34p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D34p/report.store.ts",
+		"files": {
+			"src/data/D34p/report.store.ts": "type TTile4Dto={key:string};class ReportStore{public read():TTile4Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D34n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D34n/report.store.ts",
+		"files": {
+			"src/data/D34n/report.store.ts": "type TTile4Dto={key:string};class ReportStore{private read():TTile4Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D44p",
+		"rule": "DSA-DATA-004",
+		"file": "src/components/D44p/ledger.mapper.ts",
+		"files": { "src/components/D44p/ledger.mapper.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D44n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D44n/ledger.mapper.ts",
+		"files": { "src/data/D44n/ledger.mapper.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D54p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D54p/view.tsx",
+		"files": { "src/components/D54p/view.tsx": "window[\"fetch\"](\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D54n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D54n/view.tsx",
+		"files": { "src/components/D54n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A14p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A14p/index.ts",
+		"files": {
+			"src/data/A14p/index.ts": "import type * as Flags from \"../../pages/A14p/index\"\nexport {}",
+			"src/pages/A14p/index.ts": "export interface IFlag{}",
+			"src/shared/A14p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 29]
+	},
+	{
+		"name": "A14n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A14n/index.ts",
+		"files": {
+			"src/data/A14n/index.ts": "import type * as Flags from \"../../shared/A14n/index\"\nexport {}",
+			"src/pages/A14n/index.ts": "export interface IFlag{}",
+			"src/shared/A14n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A24p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A24p/b.ts",
+		"files": {
+			"src/shared/A24p/b.ts": "export type {IFlag} from \"./a\"\nexport {}",
+			"src/shared/A24p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 26]
+	},
+	{
+		"name": "A24n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A24n/b.ts",
+		"files": {
+			"src/shared/A24n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A24n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A34p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A34p/use.ts",
+		"files": {
+			"src/components/A34p/use.ts": "import type * as Flags from \"../../shared/A34p/private\"\nexport {}",
+			"src/shared/A34p/index.ts": "export * from \"./private\"",
+			"src/shared/A34p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 29]
+	},
+	{
+		"name": "A34n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A34n/use.ts",
+		"files": {
+			"src/components/A34n/use.ts": "import type * as Flags from \"../../shared/A34n/index\"\nexport {}",
+			"src/shared/A34n/index.ts": "export * from \"./private\"",
+			"src/shared/A34n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T14p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T14p/view.tsx",
+		"files": { "src/components/T14p/view.tsx": "/** Read footer. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T14n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T14n/view.tsx",
+		"files": { "src/components/T14n/view.tsx": "/**\n * Read footer.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T24p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T24p/view.tsx",
+		"files": { "src/components/T24p/view.tsx": "/**\n * @weird4 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T24n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T24n/view.tsx",
+		"files": { "src/components/T24n/view.tsx": "/**\n * @remarks Some 4.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S15p",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S15p/view.tsx",
+		"files": { "src/components/S15p/view.tsx": "var trim=()=>9\nexport {}" },
+		"expected": ["error", 1, 5]
+	},
+	{
+		"name": "S15n",
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/S15n/view.tsx",
+		"files": { "src/components/S15n/view.tsx": "const trim=()=>9\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S25p",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S25p/view.tsx",
+		"files": { "src/components/S25p/view.tsx": "const {score:u}=row\nexport {}" },
+		"expected": ["error", 1, 14]
+	},
+	{
+		"name": "S25n",
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/S25n/view.tsx",
+		"files": { "src/components/S25n/view.tsx": "const {score:points}=row\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S35p",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S35p/view.tsx",
+		"files": {
+			"src/components/S35p/view.tsx": "const pick=(payload:Event)=>{done()}\nconst view=<div onPaste={pick}/>\nexport {}"
+		},
+		"expected": ["error", 1, 13]
+	},
+	{
+		"name": "S35n",
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/S35n/view.tsx",
+		"files": {
+			"src/components/S35n/view.tsx": "const pick=(event:Event)=>{done()}\nconst view=<div onPaste={pick}/>\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S45p",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S45p/view.tsx",
+		"files": { "src/components/S45p/view.tsx": "const tmpTitle=3\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S45n",
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/S45n/view.tsx",
+		"files": { "src/components/S45n/view.tsx": "const temporaryTitle=3\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S55p",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S55p/view.tsx",
+		"files": { "src/components/S55p/view.tsx": "if(active){wait()}else trim()\nexport {}" },
+		"expected": ["error", 1, 24]
+	},
+	{
+		"name": "S55n",
+		"rule": "DSA-STYLE-005",
+		"file": "src/components/S55n/view.tsx",
+		"files": { "src/components/S55n/view.tsx": "if(active){wait()}else{trim()}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S65p",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S65p/view.tsx",
+		"files": { "src/components/S65p/view.tsx": "[3,5].flatMap(item=>(item+2))\nexport {}" },
+		"expected": ["error", 1, 15]
+	},
+	{
+		"name": "S65n",
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/S65n/view.tsx",
+		"files": { "src/components/S65n/view.tsx": "[3,5].flatMap(item=>{return item+2})\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S75p",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S75p/view.tsx",
+		"files": { "src/components/S75p/view.tsx": "while(total>5&&locked&&pending){break}\nexport {}" },
+		"expected": ["warning", 1, 7]
+	},
+	{
+		"name": "S75n",
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/S75n/view.tsx",
+		"files": { "src/components/S75n/view.tsx": "while(isBusy){break}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "S85p",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S85p/view.tsx",
+		"files": {
+			"src/components/S85p/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\ntrim:number;modern:number}\ndeclare const port:IPort;\nport[\"trim\"]\nexport {}"
+		},
+		"expected": ["error", 7, 6]
+	},
+	{
+		"name": "S85n",
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/S85n/view.tsx",
+		"files": {
+			"src/components/S85n/view.tsx": "interface IPort {\n/**\n * @deprecated Use modern.\n */\ntrim:number;modern:number}\ndeclare const port:IPort;\nport.modern\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "S95p",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S95p/view.tsx",
+		"files": {
+			"src/components/S95p/view.tsx": "const trim=()=>{\nconst seed=read(5)\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": ["warning", 3, 1]
+	},
+	{
+		"name": "S95n",
+		"rule": "DSA-STYLE-009",
+		"file": "src/components/S95n/view.tsx",
+		"files": {
+			"src/components/S95n/view.tsx": "const trim=()=>{\nconst seed=read(5)\n\nreturn seed+2\n}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R15p",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R15p/view.tsx",
+		"files": {
+			"src/components/R15p/view.tsx": "const Tile5=()=>{return <menu/>};const Badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": ["error", 1, 40]
+	},
+	{
+		"name": "R15n",
+		"rule": "DSA-REACT-001",
+		"file": "src/components/R15n/view.tsx",
+		"files": {
+			"src/components/R15n/view.tsx": "const Tile5=()=>{return <menu/>};const badge=()=>{return <hr/>}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R25p",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R25p/view.tsx",
+		"files": {
+			"src/components/R25p/view.tsx": "const Tile5=()=>{return <menu/>};Tile5[\"displayName\"]=\"Lost\"\nexport {}"
+		},
+		"expected": ["error", 1, 55]
+	},
+	{
+		"name": "R25n",
+		"rule": "DSA-REACT-002",
+		"file": "src/components/R25n/view.tsx",
+		"files": {
+			"src/components/R25n/view.tsx": "const Tile5=()=>{return <menu/>};Tile5[\"displayName\"]=\"Tile5\"\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R35p",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R35p/view.tsx",
+		"files": { "src/components/R35p/view.tsx": "const Tile5=()=><menu/>\nexport {}" },
+		"expected": ["error", 1, 17]
+	},
+	{
+		"name": "R35n",
+		"rule": "DSA-REACT-003",
+		"file": "src/components/R35n/view.tsx",
+		"files": { "src/components/R35n/view.tsx": "const Tile5=()=>{return <menu/>};\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R45p",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R45p/view.tsx",
+		"files": { "src/components/R45p/view.tsx": "const part=<p>{live?(ready?5:0):null}</p>\nexport {}" },
+		"expected": ["warning", 1, 22]
+	},
+	{
+		"name": "R45n",
+		"rule": "DSA-REACT-004",
+		"file": "src/components/R45n/view.tsx",
+		"files": { "src/components/R45n/view.tsx": "const part=<p>{live?5:null}</p>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R55p",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R55p/view.tsx",
+		"files": { "src/components/R55p/view.tsx": "const part=<div onPaste={()=>{count++;done()}}/>\nexport {}" },
+		"expected": ["warning", 1, 26]
+	},
+	{
+		"name": "R55n",
+		"rule": "DSA-REACT-005",
+		"file": "src/components/R55n/view.tsx",
+		"files": { "src/components/R55n/view.tsx": "const part=<div onPaste={()=>{done()}}/>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R65p",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R65p/view.tsx",
+		"files": {
+			"src/components/R65p/view.tsx": "const Tile5=()=>{return <menu/>};export default Tile5\nexport {}"
+		},
+		"expected": ["error", 1, 34]
+	},
+	{
+		"name": "R65n",
+		"rule": "DSA-REACT-006",
+		"file": "src/components/R65n/view.tsx",
+		"files": { "src/components/R65n/view.tsx": "const Tile5=()=>{return <menu/>};export {Tile5}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "R75p",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R75p/view.tsx",
+		"files": {
+			"src/components/R75p/view.tsx": "import {memo as wrap} from \"react\";wrap(()=><menu/>)\nexport {}"
+		},
+		"expected": ["warning", 1, 36]
+	},
+	{
+		"name": "R75n",
+		"rule": "DSA-REACT-007",
+		"file": "src/components/R75n/view.tsx",
+		"files": {
+			"src/components/R75n/view.tsx": "import {memo as wrap} from \"react\";const Tile5=wrap(()=><menu/>)\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "R85p",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R85p/view.tsx",
+		"files": { "src/components/R85p/view.tsx": "const part=<main><menu/>\n<textarea/></main>\nexport {}" },
+		"expected": ["warning", 2, 1]
+	},
+	{
+		"name": "R85n",
+		"rule": "DSA-REACT-008",
+		"file": "src/components/R85n/view.tsx",
+		"files": { "src/components/R85n/view.tsx": "const part=<main><menu/>\n\n<textarea/></main>\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D15p",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D15p/view.tsx",
+		"files": { "src/components/D15p/view.tsx": "enum Tile5{}\nexport {}" },
+		"expected": ["error", 1, 6]
+	},
+	{
+		"name": "D15n",
+		"rule": "DSA-DATA-001",
+		"file": "src/components/D15n/view.tsx",
+		"files": { "src/components/D15n/view.tsx": "enum ETile5{}\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D25p",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D25p/types.ts",
+		"files": {
+			"src/data/D25p/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=IInvoice[\"state\"]\nexport {}"
+		},
+		"expected": ["error", 2, 12]
+	},
+	{
+		"name": "D25n",
+		"rule": "DSA-DATA-002",
+		"file": "src/data/D25n/types.ts",
+		"files": {
+			"src/data/D25n/types.ts": "interface IInvoice{stamp:number;state:string}\ntype TRead=string\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D35p",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D35p/report.store.ts",
+		"files": {
+			"src/data/D35p/report.store.ts": "type TTile5Dto={key:string};class ReportStore{public read():TTile5Dto{throw 0}}\nexport {}"
+		},
+		"expected": ["error", 1, 61]
+	},
+	{
+		"name": "D35n",
+		"rule": "DSA-DATA-003",
+		"file": "src/data/D35n/report.store.ts",
+		"files": {
+			"src/data/D35n/report.store.ts": "type TTile5Dto={key:string};class ReportStore{private read():TTile5Dto{throw 0}}\nexport {}"
+		},
+		"expected": null
+	},
+	{
+		"name": "D45p",
+		"rule": "DSA-DATA-004",
+		"file": "src/components/D45p/ledger.dto.ts",
+		"files": { "src/components/D45p/ledger.dto.ts": "const raw=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D45n",
+		"rule": "DSA-DATA-004",
+		"file": "src/data/D45n/ledger.dto.ts",
+		"files": { "src/data/D45n/ledger.dto.ts": "const raw=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "D55p",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D55p/view.tsx",
+		"files": { "src/components/D55p/view.tsx": "globalThis[\"fetch\"](\"/feed\")\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "D55n",
+		"rule": "DSA-DATA-005",
+		"file": "src/components/D55n/view.tsx",
+		"files": { "src/components/D55n/view.tsx": "reader.load(\"/feed\")\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "A15p",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A15p/index.ts",
+		"files": {
+			"src/data/A15p/index.ts": "export type * as Flags from \"../../pages/A15p/index\"\nexport {}",
+			"src/pages/A15p/index.ts": "export interface IFlag{}",
+			"src/shared/A15p/index.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 29]
+	},
+	{
+		"name": "A15n",
+		"rule": "DSA-ARCH-001",
+		"file": "src/data/A15n/index.ts",
+		"files": {
+			"src/data/A15n/index.ts": "export type * as Flags from \"../../shared/A15n/index\"\nexport {}",
+			"src/pages/A15n/index.ts": "export interface IFlag{}",
+			"src/shared/A15n/index.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "A25p",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A25p/b.ts",
+		"files": {
+			"src/shared/A25p/b.ts": "export {flag} from \"./a\"\nexport {}",
+			"src/shared/A25p/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": ["error", 1, 20]
+	},
+	{
+		"name": "A25n",
+		"rule": "DSA-ARCH-002",
+		"file": "src/shared/A25n/b.ts",
+		"files": {
+			"src/shared/A25n/b.ts": "export const leaf=3\nexport {}",
+			"src/shared/A25n/a.ts": "import \"./b\";export interface IFlag{};export const flag=1"
+		},
+		"expected": null
+	},
+	{
+		"name": "A35p",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A35p/use.ts",
+		"files": {
+			"src/components/A35p/use.ts": "export type * as Flags from \"../../shared/A35p/private\"\nexport {}",
+			"src/shared/A35p/index.ts": "export * from \"./private\"",
+			"src/shared/A35p/private.ts": "export interface IFlag{}"
+		},
+		"expected": ["error", 1, 29]
+	},
+	{
+		"name": "A35n",
+		"rule": "DSA-ARCH-003",
+		"file": "src/components/A35n/use.ts",
+		"files": {
+			"src/components/A35n/use.ts": "export type * as Flags from \"../../shared/A35n/index\"\nexport {}",
+			"src/shared/A35n/index.ts": "export * from \"./private\"",
+			"src/shared/A35n/private.ts": "export interface IFlag{}"
+		},
+		"expected": null
+	},
+	{
+		"name": "T15p",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T15p/view.tsx",
+		"files": { "src/components/T15p/view.tsx": "/** Read menu. */\nconst unit=2\nexport {}" },
+		"expected": ["error", 1, 1]
+	},
+	{
+		"name": "T15n",
+		"rule": "DSA-TSDOC-001",
+		"file": "src/components/T15n/view.tsx",
+		"files": { "src/components/T15n/view.tsx": "/**\n * Read menu.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	},
+	{
+		"name": "T25p",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T25p/view.tsx",
+		"files": { "src/components/T25p/view.tsx": "/**\n * @weird5 Some.\n */\nconst unit=2\nexport {}" },
+		"expected": ["error", 2, 4]
+	},
+	{
+		"name": "T25n",
+		"rule": "DSA-TSDOC-002",
+		"file": "src/components/T25n/view.tsx",
+		"files": { "src/components/T25n/view.tsx": "/**\n * @remarks Some 5.\n */\nconst unit=2\nexport {}" },
+		"expected": null
+	}
+]

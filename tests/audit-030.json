@@ -1,0 +1,183 @@
+[
+	{
+		"rule": "DSA-STYLE-001",
+		"file": "src/components/sample/view.tsx",
+		"bad": "function getCount() {\n    return { arguments: 1 }\n}",
+		"good": "function getCount() {\n    return { count: arguments.length }\n}",
+		"line": 1,
+		"column": 10,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-STYLE-002",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const plan = {\n    moveTo: (step: number, index: number) => step,\n}\n\nconst x = 4\n\nplan.moveTo(x, 0)",
+		"good": "const x = 4\n\ncanvas.moveTo(x, 0)",
+		"line": 5,
+		"column": 7,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const wrap = (incoming: MouseEvent) => {}",
+		"good": "interface OrderEvent {\n    orderId: string\n}\n\nconst wrap = (incoming: OrderEvent) => {}",
+		"line": 1,
+		"column": 15,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-STYLE-003",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const handlers = {\n    select: (input) => {\n        input.preventDefault()\n    },\n};\n\n<button onClick={handlers.select} />",
+		"good": "const handlers = {\n    select: (event) => {\n        event.preventDefault()\n    },\n};\n\n<button onClick={handlers.select} />",
+		"line": 2,
+		"column": 14,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-STYLE-004",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const userAddr = source",
+		"good": "const userAddress = source",
+		"line": 1,
+		"column": 7,
+		"severity": "warning"
+	},
+	{
+		"rule": "DSA-STYLE-006",
+		"file": "src/components/sample/view.tsx",
+		"bad": "rows.map((row) => {\n    outer: for (;;) {\n        while (true) {\n            break outer\n        }\n\n        return row\n    }\n})",
+		"good": "rows.map((row) => {\n    outer: for (;;) {\n        while (true) {\n            break\n        }\n\n        return row\n    }\n})",
+		"line": 1,
+		"column": 10,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const save = (): boolean => policy.valid\n\nconst read = () => enabled && save()",
+		"good": "declare function save(): void\n\nconst read = () => enabled && save()",
+		"line": 3,
+		"column": 20,
+		"severity": "warning"
+	},
+	{
+		"rule": "DSA-STYLE-007",
+		"file": "src/components/sample/view.tsx",
+		"bad": "if (!ref.current?.contains(node)) {\n    close()\n}",
+		"good": "<button aria-pressed={!!ref.current?.contains(node)} />",
+		"line": 1,
+		"column": 5,
+		"severity": "warning"
+	},
+	{
+		"rule": "DSA-STYLE-008",
+		"file": "src/components/sample/view.tsx",
+		"bad": "interface IVersion {\n    /** @deprecated Старое. */\n    legacy: number\n    live: number\n}\n\ndeclare const data: IVersion\n\nconst key = \"legacy\" as const\n\ndata[key]",
+		"good": "interface IVersion {\n    /** @deprecated Старое. */\n    legacy: number\n    live: number\n}\n\ndeclare const data: IVersion\n\nconst key = \"live\" as const\n\ndata[key]",
+		"line": 11,
+		"column": 6,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-REACT-001",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const Tile = () => {\n    return <em />\n}\n\nconst View = () => {\n    let body = <section />\n\n    return body\n};\n\n<View />",
+		"good": "const Tile = () => {\n    return <em />\n}\n\nconst View = () => {\n    let body = \"text\"\n\n    return body\n}\n\nView()",
+		"line": 5,
+		"column": 7,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-REACT-002",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const Tile = () => {\n    return <em />\n}\n\nconst key = \"displayName\" as const\nTile[key] = \"Else\"",
+		"good": "const Tile = () => {\n    return <em />\n}\n\nconst key = \"displayName\" as const\nTile[key] = \"Tile\"",
+		"line": 6,
+		"column": 13,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-REACT-003",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const Sheet = () => {\n    const body = [<i />]\n\n    if (active) {\n        return body\n    }\n};\n\n<Sheet />",
+		"good": "const Sheet = () => {\n    const body = [<i />]\n\n    if (active) {\n        return body\n    }\n\n    return null\n};\n\n<Sheet />",
+		"line": 1,
+		"column": 21,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-REACT-004",
+		"file": "src/components/sample/view.tsx",
+		"bad": "<Cell>\n    {locked ? null : valid ? \"ok\" : \"no\"}\n</Cell>",
+		"good": "<Cell\n    onClick={() => {\n        send(locked ? null : valid ? \"ok\" : \"no\")\n    }}\n/>",
+		"line": 2,
+		"column": 22,
+		"severity": "warning"
+	},
+	{
+		"rule": "DSA-REACT-005",
+		"file": "src/components/sample/view.tsx",
+		"bad": "<Panel\n    onPress={() => {\n        const result = send(),\n            next = close()\n    }}\n/>",
+		"good": "<Panel\n    onPress={() => {\n        const result = send()\n    }}\n/>",
+		"line": 2,
+		"column": 14,
+		"severity": "warning"
+	},
+	{
+		"rule": "DSA-REACT-006",
+		"file": "src/components/sample/view.tsx",
+		"bad": "const Tile = () => {\n    return <em />\n}\n\nconst Alias = Tile\n\nexport default Alias",
+		"good": "const Tile = () => {\n    return <em />\n}\n\nconst Alias = Tile\n\nexport {Alias}",
+		"line": 7,
+		"column": 1,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-DATA-002",
+		"file": "src/data/sample/model.ts",
+		"bad": "type TPiece = (IInvoice[])[number]",
+		"good": "type TPiece = IInvoice",
+		"line": 1,
+		"column": 15,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-DATA-003",
+		"file": "src/data/sample/index.ts",
+		"bad": "type TRowDto = {\n    id: number\n}\n\ntype TPayload = TRowDto[]\n\nexport { TPayload }",
+		"good": "type TRowDto = {\n    id: number\n}\n\ntype TPayload = TRowDto[]\n\nexport {}",
+		"line": 7,
+		"column": 10,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-DATA-005",
+		"file": "src/pages/sample/page.ts",
+		"bad": "const { fetch: request } = globalThis\n\nrequest(\"/a\")",
+		"good": "const { fetch: request } = store\n\nrequest(\"/a\")",
+		"line": 3,
+		"column": 1,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-DATA-005",
+		"file": "src/pages/sample/page.ts",
+		"bad": "const client = await import(\"axios\")\n\nclient.default.get(\"/api\")",
+		"good": "const client = await import(\"helpers\")\n\nclient.default.get(\"/api\")",
+		"line": 1,
+		"column": 29,
+		"severity": "error"
+	},
+	{
+		"rule": "DSA-ARCH-001",
+		"file": "src/components/shop/ui/view.ts",
+		"bad": "import type * as Cart from \"@/data/shop/index.ts\"\n\ntype TLocal = Cart.OrderStore",
+		"good": "import type * as Cart from \"@/data/shop/index.ts\"\n\ntype TLocal = Cart.IOrder",
+		"line": 1,
+		"column": 28,
+		"severity": "error",
+		"dependency": "export class OrderStore {}\nexport interface IOrder {}"
+	}
+]

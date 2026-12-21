@@ -1,0 +1,131 @@
+import path from "node:path"
+import fs from "node:fs"
+import ts from "typescript"
+import { externalBinding, type IContext } from "./core.js"
+
+/**
+ * Загружает настройки разрешения модулей проекта и дополняет их
+ * базовым путём к src. Сообщает об ошибках чтения конфигурации.
+ */
+export const optionsFor = (root: string): ts.CompilerOptions => {
+	const options: ts.CompilerOptions = {
+		moduleResolution: ts.ModuleResolutionKind.Bundler,
+		allowJs: true,
+		jsx: ts.JsxEmit.Preserve,
+		paths: { "@/*": [path.join(root, "src/*")] },
+	}
+	const file = ["tsconfig.app.json", "tsconfig.json", "jsconfig.json"]
+		.map((name) => {
+			return path.join(root, name)
+		})
+		.find(fs.existsSync)
+
+	if (!file) {
+		return options
+	}
+
+	const configuration = ts.readConfigFile(file, ts.sys.readFile)
+
+	if (configuration.error) {
+		throw new Error(ts.flattenDiagnosticMessageText(configuration.error.messageText, "\n"))
+	}
+
+	const parsed = ts.parseJsonConfigFileContent(configuration.config, ts.sys, root, {}, file)
+
+	/**
+	 * Отделяет ошибки настройки от сообщений о пустом наборе входных файлов и устаревших параметрах.
+	 */
+	const blocksConfiguration = (error: ts.Diagnostic) => {
+		const relevantError = ![18002, 18003, 5101].includes(error.code)
+
+		return relevantError
+	}
+
+	const configurationError = parsed.errors.find(blocksConfiguration)
+
+	if (configurationError) {
+		throw new Error(ts.flattenDiagnosticMessageText(configurationError.messageText, "\n"))
+	}
+
+	return { ...options, ...parsed.options, paths: { ...options.paths, ...parsed.options.paths } }
+}
+
+/**
+ * Извлекает узел с путём модуля из импорта, реэкспорта, запроса типа или вызова загрузчика.
+ */
+export const dependency = (node: ts.Node, context: IContext) => {
+	const isStaticModule = ts.isImportDeclaration(node) || ts.isExportDeclaration(node)
+
+	if (isStaticModule) {
+		return node.moduleSpecifier
+	}
+
+	const isExternalAlias =
+		ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)
+
+	if (isExternalAlias) {
+		return node.moduleReference.expression
+	}
+
+	const isTypeReference = ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)
+
+	if (isTypeReference) {
+		return node.argument.literal
+	}
+
+	const isRuntimeImport =
+		ts.isCallExpression(node) &&
+		(node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+			(ts.isIdentifier(node.expression) &&
+				node.expression.text === "require" &&
+				externalBinding(node.expression, context)))
+
+	if (isRuntimeImport) {
+		return node.arguments[0]
+	}
+}
+
+/**
+ * Определяет, передаёт ли зависимость исключительно типы. Смешанный импорт учитывает как доступ к значениям.
+ */
+export const typeOnly = (moduleReference: ts.Node) => {
+	const parent = moduleReference.parent
+
+	if (ts.isImportDeclaration(parent)) {
+		const clause = parent.importClause
+		const bindings = clause?.namedBindings
+		const typeImport =
+			clause?.phaseModifier === ts.SyntaxKind.TypeKeyword ||
+			!!(
+				bindings &&
+				!clause?.name &&
+				ts.isNamedImports(bindings) &&
+				bindings.elements.length &&
+				bindings.elements.every((element) => {
+					return element.isTypeOnly
+				})
+			)
+
+		return typeImport
+	}
+
+	if (ts.isExportDeclaration(parent)) {
+		const clause = parent.exportClause
+		const typeExport =
+			parent.isTypeOnly ||
+			!!(
+				clause &&
+				ts.isNamedExports(clause) &&
+				clause.elements.length &&
+				clause.elements.every((element) => {
+					return element.isTypeOnly
+				})
+			)
+
+		return typeExport
+	}
+
+	const typeReference = ts.isLiteralTypeNode(parent) && ts.isImportTypeNode(parent.parent)
+
+	return typeReference
+}
