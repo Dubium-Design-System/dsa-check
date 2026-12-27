@@ -25,7 +25,10 @@
     "dist/*.js",
     "dist/*.d.ts",
     "CHANGELOG.md",
-    "AGENT.md"
+    "AGENT.md",
+    "REPORTS.md",
+    "RULES.md",
+    "DEVELOPMENT.md"
   ],
   "publishConfig": {
     "access": "public",
