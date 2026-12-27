@@ -92,7 +92,7 @@ test("Missing local module with a dotted name stops comparison and writes", (t) 
 	assert.equal(fix.files["a.ts"], before.files["a.ts"])
 })
 
-for (const loader of ["import", "require"]) {
+for (const loader of ["import", "require", "(require)", "((require))"]) {
 	test("Parenthesized " + loader + " literal keeps cycles and transitive consumers", (t) => {
 		const { root, check, write } = fixture(t, {
 			"a.ts": "import './b'",
@@ -135,4 +135,12 @@ test("Coverage matches the selected files, even after fallback from an empty sel
 	assert.equal(expanded.errors, 1)
 	assert.deepEqual(expanded.coverage, all.coverage)
 	assert.deepEqual(expanded.diagnostics, all.diagnostics)
+})
+
+test("A local function named require does not create a module edge", (t) => {
+	const { check } = fixture(t, {
+		"a.ts": "import './b'",
+		"b.ts": "const require=(name:string)=>name;(require)('./a');export {}",
+	})
+	assert.equal(check({ only: ["DSA-ARCH-002"] }).errors, 0)
 })

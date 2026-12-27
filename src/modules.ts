@@ -86,12 +86,14 @@ export const dependency = (node: ts.Node, context: IContext) => {
 		return node.argument.literal
 	}
 
+	if (!ts.isCallExpression(node)) {
+		return
+	}
+
+	const loader = unwrap(node.expression)
 	const isRuntimeImport =
-		ts.isCallExpression(node) &&
-		(node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-			(ts.isIdentifier(node.expression) &&
-				node.expression.text === "require" &&
-				externalBinding(node.expression, context)))
+		loader.kind === ts.SyntaxKind.ImportKeyword ||
+		(ts.isIdentifier(loader) && loader.text === "require" && externalBinding(loader, context))
 
 	if (isRuntimeImport) {
 		const argument = node.arguments[0]
