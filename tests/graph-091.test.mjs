@@ -55,6 +55,7 @@ test("04 · Суффиксы ролей не скрывают неразрешё
 		"src/main.ts":
 			"import './a.store';import './b.types';import '@/data/c.api';import './real.store';import './theme.css';if (ready) save()",
 		"src/real.store.ts": "export {}",
+		"src/theme.css": "",
 	}
 	const { check } = fixture(context, files)
 	const report = check({ fixDryRun: true })

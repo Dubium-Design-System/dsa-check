@@ -73,6 +73,8 @@ test("Missing local module with a dotted name stops comparison and writes", (t) 
 	const { root, check, write, run } = fixture(t, {
 		"a.ts": "import './user.constants';import './theme.css';import './icon.svg?url';if(true) save()",
 		"user.constants.ts": "import './a'",
+		"theme.css": "",
+		"icon.svg": "<svg/>",
 	})
 	const only = ["DSA-ARCH-002"]
 	const before = check({ only })
@@ -173,4 +175,38 @@ test("TSDoc inheritance boundaries invalidate an otherwise unchanged graph", (t)
 	const after = check({ only, since, affected: true })
 	assert.equal(after.checkedFiles, 2)
 	assert.equal(after.errors, 1)
+})
+
+for (const [specifier, file] of [
+	["user.constants", "src/user.constants.ts"],
+	["./user.css", "user.css.ts"],
+	["./user.json", "user.json.ts"],
+	["@/user.graphql", "src/user.graphql.ts"],
+]) {
+	test("A deleted module cannot become an asset: " + specifier, (t) => {
+		const { root, check, write, run } = fixture(t, {
+			"tsconfig.json": '{"compilerOptions":{"paths":{"*.constants":["./src/*.constants"]}}}',
+			"a.ts": "import '" + specifier + "';if(true) save()",
+			[file]: file.startsWith("src/") ? "import '../a'" : "import './a'",
+		})
+		const only = ["DSA-ARCH-002"]
+		const report = check({ only })
+		assert.equal(report.errors, 1)
+		write("before.json", JSON.stringify(report))
+		unlinkSync(join(root, file))
+		const response = run("--format", "agent", "--compare", join(root, "before.json"), "--only", only[0])
+		assert.equal(response.status, 2)
+		assert.deepEqual(JSON.parse(response.stdout).delta, { available: false })
+		const fix = check({ fix: true, only: ["DSA-STYLE-005"] })
+		assert.equal(fix.status, "incomplete")
+		assert.equal(fix.fixed, 0)
+	})
+}
+test("Existing resource aliases are still valid", (t) => {
+	const { check } = fixture(t, {
+		"a.ts": "import '@/theme.css';import './icon.svg?url'",
+		"src/theme.css": "",
+		"icon.svg": "<svg/>",
+	})
+	assert.equal(check({ only: ["DSA-ARCH-002"] }).status, "passed")
 })

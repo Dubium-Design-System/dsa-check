@@ -118,27 +118,48 @@ const importsStoreOrValue = (context: IContext, destination: IContext, moduleRef
 /**
  * Определяет, относится ли неразрешённый путь к локальным исходникам с учётом псевдонимов проекта.
  */
-const isLocalSource = (specifier: string, options: ts.CompilerOptions) => {
-	/**
-	 * Проверяет, соответствует ли неразрешённое имя локальному пути из настроек компилятора.
-	 */
-	const matchesAlias = (pattern: string) => {
-		const [start, end] = pattern.split("*")
-
-		return end === undefined
-			? specifier === pattern
-			: !!start && specifier.startsWith(start) && specifier.endsWith(end)
+const isLocalSource = (specifier: string, options: ts.CompilerOptions, root: string, file: string) => {
+	const candidates: string[] = []
+	if (specifier.startsWith(".")) {
+		candidates.push(path.resolve(root, path.dirname(file), specifier))
 	}
 
-	const alias = Object.keys(options.paths ?? {}).some(matchesAlias)
+	// Старые проекты задают базу явно, новые используют каталог исходного tsconfig.
+	const directory =
+		["baseUrl", "pathsBasePath"]
+			.map((key) => {
+				return options[key]
+			})
+			.find((value) => {
+				return typeof value === "string"
+			}) ?? root
+	for (const [pattern, targets] of Object.entries(options.paths ?? {})) {
+		const [start, end] = pattern.split("*")
+		const match =
+			end === undefined
+				? specifier === pattern
+				: pattern !== "*" &&
+					specifier.startsWith(start) &&
+					specifier.endsWith(end) &&
+					specifier.length >= start.length + end.length
+		if (!match) {
+			continue
+		}
 
+		const wildcard = specifier.slice(start.length, specifier.length - (end?.length ?? 0))
+		for (const target of targets) {
+			candidates.push(path.resolve(directory, target.split("*").join(wildcard)))
+		}
+	}
 	const resource =
 		/\.(?:css|s[ac]ss|less|styl|svg|png|apng|jpe?g|gif|webp|avif|ico|bmp|woff2?|ttf|eot|otf|json|ya?ml|html?|md|txt|pdf|mp[34]|wav|webm|wasm|xml|csv|graphql|gql)$/i.test(
 			specifier,
 		)
-	const localSource = (specifier.startsWith(".") || alias) && !resource
 
-	return localSource
+	const asset = resource && candidates.some(ts.sys.fileExists)
+	const missingLocal = candidates.length > 0 && !asset
+
+	return missingLocal
 }
 
 /**
@@ -289,7 +310,7 @@ export const inspectGraph = (
 			).resolvedModule
 
 			if (!resolved) {
-				if (isLocalSource(specifier, options)) {
+				if (isLocalSource(specifier, options, root, file)) {
 					unresolved.push(file + " → " + specifier)
 				}
 
