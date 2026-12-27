@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util"
 import { checkProject, rules, version, explain, type TRule } from "./index.js"
+import { ruleCoverage } from "./registry.js"
 import { formatReport } from "./format.js"
 
 const help = [
@@ -14,6 +15,7 @@ const help = [
 	"  --since previous.json         Сравнение с отчётом вместо Git",
 	"  --fix                         Исправить скобки и простые возвраты",
 	"  --strict                      Учитывать предупреждения при выходе",
+	"  --coverage                    Реестр формальных и ручных проверок",
 	"  --list-rules                  Показать правила",
 	"  --path путь                   Файл или каталог внутри проекта",
 	"  --layer слой                  app, pages, components, data или shared",
@@ -74,6 +76,7 @@ const readArguments = () => {
 			timings: { type: "boolean" },
 			verbose: { type: "boolean" },
 			strict: { type: "boolean" },
+			coverage: { type: "boolean" },
 			"list-rules": { type: "boolean" },
 			help: { type: "boolean", short: "h" },
 		},
@@ -87,7 +90,7 @@ type TCommandValues = ReturnType<typeof readArguments>["values"]
  */
 const parseCommand = () => {
 	const { positionals, values, tokens } = readArguments()
-	const modes = ["help", "version", "list-rules", "explain"]
+	const modes = ["help", "version", "list-rules", "explain", "coverage"]
 	const seen = new Set<string>()
 
 	for (const token of tokens) {
@@ -174,6 +177,10 @@ const parseCommand = () => {
  */
 const referenceOutput = (values: TCommandValues) => {
 	const json = values.format === "json"
+
+	if (values.coverage) {
+		return JSON.stringify(ruleCoverage())
+	}
 
 	if (values.version) {
 		return json ? JSON.stringify({ version }) : version

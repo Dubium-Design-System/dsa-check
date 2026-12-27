@@ -15,6 +15,7 @@ import type { IOptions, IReport, TCoverage } from "./contracts.js"
 
 export type { IOptions, IReport } from "./contracts.js"
 export { rules, version }
+export { ruleCoverage } from "./registry.js"
 
 export { explain } from "./explain.js"
 export type { IDiagnostic, TRule } from "./core.js"
