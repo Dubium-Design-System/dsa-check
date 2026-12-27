@@ -24,7 +24,8 @@
   "files": [
     "dist/*.js",
     "dist/*.d.ts",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "AGENT.md"
   ],
   "publishConfig": {
     "access": "public",
