@@ -68,3 +68,26 @@ test("Settings inherited from another file invalidate the previous selection", (
 	write("tsconfig.json", '{"compilerOptions":{"paths":{"@data":["./b.ts"]}}}')
 	assert.equal(check({ only, since, affected: true }).checkedFiles, 3)
 })
+
+test("Missing local module with a dotted name stops comparison and writes", (t) => {
+	const { root, check, write, run } = fixture(t, {
+		"a.ts": "import './user.constants';import './theme.css';import './icon.svg?url';if(true) save()",
+		"user.constants.ts": "import './a'",
+	})
+	const only = ["DSA-ARCH-002"]
+	const before = check({ only })
+	assert.equal(before.errors, 1)
+	assert.equal(before.unresolved.length, 0)
+	write("before.json", JSON.stringify(before))
+	unlinkSync(join(root, "user.constants.ts"))
+	const baseline = join(root, "before.json")
+	const result = check({ affected: true, since: baseline, only })
+	assert.deepEqual(result.unresolved, ["a.ts → ./user.constants"])
+	const response = run("--format", "agent", "--compare", baseline, "--only", only[0])
+	assert.equal(response.status, 2)
+	assert.equal(JSON.parse(response.stdout).delta.available, false)
+	const fix = check({ fix: true, only: ["DSA-STYLE-005"] })
+	assert.equal(fix.status, "incomplete")
+	assert.equal(fix.fixed, 0)
+	assert.equal(fix.files["a.ts"], before.files["a.ts"])
+})

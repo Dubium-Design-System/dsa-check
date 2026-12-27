@@ -132,13 +132,11 @@ const isLocalSource = (specifier: string, options: ts.CompilerOptions) => {
 
 	const alias = Object.keys(options.paths ?? {}).some(matchesAlias)
 
-	const extension = path.extname(specifier)
-	const sourceSuffix =
-		!extension ||
-		/^\.(?:[cm]?[jt]sx?|api|dto|store|types|schema|mapper|mock|vm|model|service|hooks?|utils?|view|page|component|test|spec)$/i.test(
-			extension,
+	const resource =
+		/\.(?:css|s[ac]ss|less|styl|svg|png|apng|jpe?g|gif|webp|avif|ico|bmp|woff2?|ttf|eot|otf|json|ya?ml|html?|md|txt|pdf|mp[34]|wav|webm|wasm|xml|csv|graphql|gql)$/i.test(
+			specifier,
 		)
-	const localSource = (specifier.startsWith(".") || alias) && sourceSuffix
+	const localSource = (specifier.startsWith(".") || alias) && !resource
 
 	return localSource
 }
