@@ -4,7 +4,7 @@ import type { IOptions } from "./contracts.js"
 import type { TSnapshot } from "./snapshot.js"
 import type { TRule } from "./core.js"
 import { compactCatalog } from "./catalog.js"
-import { documentParsers } from "./documentation.js"
+import type { documentParsers } from "./documentation.js"
 
 /**
  * Создаёт программу TypeScript по снимку исходников. Загружает внешние типы и запрашивает таблицу
@@ -15,6 +15,7 @@ export const createAnalysis = (
 	options: IOptions,
 	configuration: ts.CompilerOptions,
 	enabled: ReadonlySet<TRule>,
+	parserFor: ReturnType<typeof documentParsers>,
 ) => {
 	const { root, paths, selected, sources } = snapshot
 	const programOptions: ts.CompilerOptions = {
@@ -46,7 +47,6 @@ export const createAnalysis = (
 		Object.assign(programOptions, { noLib: true, noResolve: true, types: [], lib: undefined })
 	}
 
-	const parserFor = documentParsers(root)
 	const { host, countDeclarations } = createHost(snapshot, programOptions, semantic, options.compactDeclarations)
 	const programStart = performance.now()
 	const program = ts.createProgram(

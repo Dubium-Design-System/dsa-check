@@ -32,6 +32,10 @@ export interface IReport {
 	 * Контрольные суммы SHA-256 исходных байтов всех найденных файлов для следующего запуска с `since`.
 	 */
 	files: Record<string, string>
+	/**
+	 * Контрольные суммы прочитанных настроек TypeScript и TSDoc. Используются только локально.
+	 */
+	settings: Record<string, string>
 	errors: number
 	warnings: number
 	unresolved: string[]

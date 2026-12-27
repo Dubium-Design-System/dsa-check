@@ -2,7 +2,7 @@
 import { compare } from "./compare.js"
 import { parseArgs } from "node:util"
 import { checkProject, rules, version, explain, type TRule } from "./index.js"
-import { ruleCoverage } from "./registry.js"
+import { ruleCoverage, contract, fingerprint } from "./registry.js"
 import { agentOutput, pageOptions } from "./agent.js"
 import { formatReport, selectDiagnostics } from "./format.js"
 
@@ -346,6 +346,9 @@ const main = () => {
 			: delta
 		const result = {
 			...report,
+			contract,
+			strict: !!values.strict,
+			snapshot: fingerprint(report.files),
 			selection,
 			registry: ruleCoverage().registry,
 			delta: values.summary ? delta : detail,

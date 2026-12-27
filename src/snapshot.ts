@@ -131,7 +131,7 @@ const readBaseline = (filename: string, root: string) => {
 		throw new Error("В отчёте --since отсутствуют или повреждены контрольные суммы файлов.")
 	}
 
-	return baseline.files as Record<string, string>
+	return { files: baseline.files as Record<string, string>, settings: baseline.settings as unknown }
 }
 
 /**
@@ -155,7 +155,8 @@ export const readProject = (options: IOptions, start: number) => {
 		throw new Error("В указанной папке нет проверяемых исходников.")
 	}
 
-	const baseline = options.since ? readBaseline(options.since, root) : undefined
+	const previous = options.since ? readBaseline(options.since, root) : undefined
+	const baseline = previous?.files
 	const useGit = (options.changed || options.affected) && !baseline
 	const changedFiles = useGit ? readChanged(root) : undefined
 	const timings = options.timings ? { setup: 0, style: 0, react: 0, data: 0, tsdoc: 0, graph: 0 } : undefined
@@ -239,7 +240,16 @@ export const readProject = (options: IOptions, start: number) => {
 		Object.assign(timings, { discover: discovered - start, read: readDuration, hash: hashDuration })
 	}
 
-	return { root, paths, selected, files, sources, timings, invalidEncoding }
+	return {
+		root,
+		paths,
+		selected,
+		files,
+		sources,
+		timings,
+		invalidEncoding,
+		previousSettings: previous?.settings,
+	}
 }
 
 export type TSnapshot = ReturnType<typeof readProject>

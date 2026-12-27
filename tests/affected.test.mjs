@@ -46,3 +46,25 @@ test("DC-005. Cycles and deleted files cannot hide checks", (t) => {
 	unlinkSync(join(root, "d.ts"))
 	assert.equal(check({ since, affected: true }).checkedFiles, 3)
 })
+
+test("Settings inherited from another file invalidate the previous selection", (t) => {
+	const { root, write, check } = fixture(t, {
+		"tsconfig.json": '{"extends":"./base.json"}',
+		"base.json": '{"compilerOptions":{"paths":{"@data":["./b.ts"]}}}',
+		"a.ts": 'import "@data"',
+		"b.ts": "export {}",
+		"c.ts": 'import "./a"',
+	})
+	const only = ["DSA-ARCH-002"]
+	const since = join(root, "before.json")
+	const before = check({ only })
+	assert.ok(before.settings["base.json"])
+	write("before.json", JSON.stringify(before))
+	assert.equal(check({ only, since, affected: true }).checkedFiles, 0)
+	write("base.json", '{"compilerOptions":{"paths":{"@data":["./c.ts"]}}}')
+	const after = check({ only, since, affected: true })
+	assert.equal(after.checkedFiles, 3)
+	assert.equal(after.errors, 1)
+	write("tsconfig.json", '{"compilerOptions":{"paths":{"@data":["./b.ts"]}}}')
+	assert.equal(check({ only, since, affected: true }).checkedFiles, 3)
+})

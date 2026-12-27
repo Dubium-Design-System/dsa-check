@@ -1,4 +1,7 @@
 import path from "node:path"
+import { createHash } from "node:crypto"
+import { readFileSync } from "node:fs"
+import { documentParsers } from "./documentation.js"
 import ts from "typescript"
 import { contextFor, rules, version, type TRule, type IContext } from "./core.js"
 import { inspectGraph } from "./graph.js"
@@ -225,10 +228,31 @@ export const checkProject = (options: IOptions): IReport => {
 	const snapshot = readProject(options, start)
 	const { root, selected, timings } = snapshot
 	const configurationStart = performance.now()
-	const configuration = optionsFor(root)
-	const configurationEnd = performance.now()
 	const enabled = selectRules(options)
-	const analysis = createAnalysis(snapshot, options, configuration, enabled)
+	const dependencies = new Set<string>()
+	const configuration = optionsFor(root, dependencies)
+	const parserFor = documentParsers(root, dependencies)
+	if (enabled.has("DSA-TSDOC-002")) {
+		for (const file of snapshot.paths) {
+			parserFor(path.dirname(path.join(root, file)))
+		}
+	}
+
+	const settings: Record<string, string> = {}
+	for (const name of [...dependencies].sort()) {
+		settings[path.relative(root, name)] = createHash("sha256").update(readFileSync(name)).digest("hex")
+	}
+
+	const changedSettings =
+		options.affected && options.since && JSON.stringify(snapshot.previousSettings) !== JSON.stringify(settings)
+	if (changedSettings) {
+		for (const file of snapshot.paths) {
+			selected.add(file)
+		}
+	}
+
+	const configurationEnd = performance.now()
+	const analysis = createAnalysis(snapshot, options, configuration, enabled, parserFor)
 
 	if (timings) {
 		const { programStart, checkerStart, bundled } = analysis
@@ -251,7 +275,7 @@ export const checkProject = (options: IOptions): IReport => {
 		timings.graph = performance.now() - graphStart
 	}
 
-	const result = createReport(snapshot, contexts, enabled, coverage, invalid, unresolved, start)
+	const result = createReport(snapshot, contexts, enabled, coverage, invalid, unresolved, start, settings)
 	const incomplete = result.status === "incomplete"
 	const skipFixes = (!options.fix && !options.fixDryRun) || incomplete
 

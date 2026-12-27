@@ -7,7 +7,7 @@ import { externalBinding, type IContext } from "./core.js"
  * Загружает настройки разрешения модулей проекта и дополняет их
  * базовым путём к src. Сообщает об ошибках чтения конфигурации.
  */
-export const optionsFor = (root: string): ts.CompilerOptions => {
+export const optionsFor = (root: string, settings = new Set<string>()): ts.CompilerOptions => {
 	const options: ts.CompilerOptions = {
 		moduleResolution: ts.ModuleResolutionKind.Bundler,
 		allowJs: true,
@@ -24,13 +24,25 @@ export const optionsFor = (root: string): ts.CompilerOptions => {
 		return options
 	}
 
-	const configuration = ts.readConfigFile(file, ts.sys.readFile)
+	/**
+	 * Запоминает файлы, которые TypeScript читает при раскрытии цепочки extends.
+	 */
+	const readFile = (name: string) => {
+		const result = ts.sys.readFile(name)
+
+		if (result !== undefined) {
+			settings.add(path.resolve(name))
+		}
+
+		return result
+	}
+	const configuration = ts.readConfigFile(file, readFile)
 
 	if (configuration.error) {
 		throw new Error(ts.flattenDiagnosticMessageText(configuration.error.messageText, "\n"))
 	}
 
-	const parsed = ts.parseJsonConfigFileContent(configuration.config, ts.sys, root, {}, file)
+	const parsed = ts.parseJsonConfigFileContent(configuration.config, { ...ts.sys, readFile }, root, {}, file)
 
 	/**
 	 * Отделяет ошибки настройки от сообщений о пустом наборе входных файлов и устаревших параметрах.

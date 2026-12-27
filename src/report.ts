@@ -45,6 +45,7 @@ export const createReport = (
 	invalid: boolean,
 	unresolved: string[],
 	start: number,
+	settings: Record<string, string>,
 ): IReport => {
 	const { root, paths, selected, files, timings } = snapshot
 
@@ -93,6 +94,7 @@ export const createReport = (
 		scannedFiles: paths.length,
 		checkedFiles: selected.size,
 		files,
+		settings,
 		errors,
 		warnings: diagnostics.length - errors,
 		unresolved,

@@ -25,7 +25,7 @@ export const isPackageComment = (raw: string) => {
  * Возвращает функцию выбора парсера TSDoc по каталогу исходника.
  * Файлы с общей конфигурацией используют один парсер в пределах проверки.
  */
-export const documentParsers = (root: string) => {
+export const documentParsers = (root: string, files = new Set<string>()) => {
 	const cache = new Map<string, TSDocParser>()
 
 	/**
@@ -51,6 +51,14 @@ export const documentParsers = (root: string) => {
 
 			if (invalidConfig) {
 				throw new Error("Ошибка конфигурации " + file + " " + settings.getErrorSummary())
+			}
+
+			const pending = new Set([settings])
+			for (const current of pending) {
+				files.add(current.filePath)
+				for (const parent of current.extendsFiles) {
+					pending.add(parent)
+				}
 			}
 
 			const configuration = new TSDocConfiguration()
