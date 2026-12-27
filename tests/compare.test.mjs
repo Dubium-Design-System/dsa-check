@@ -59,3 +59,29 @@ test("DC-004. Same id escalated to error counts once", (t) => {
 		regressions: 1,
 	})
 })
+
+test("Invalid totals, status and provenance cannot support regression claims", (t) => {
+	const { root, check, write } = fixture(t, { "a.ts": "if(true) run()" })
+	const report = check({ only: ["DSA-STYLE-005"] })
+	const since = join(root, "before.json")
+	for (const patch of [
+		{ registry: null },
+		{ selection: null },
+		{ status: "passed" },
+		{ status: "incomplete" },
+		{ snapshot: "bad" },
+		{ scannedFiles: 2 },
+		{ byFile: {} },
+		{ byReason: {} },
+		{ byLayer: {} },
+		{ statistics: { "DSA-STYLE-005": { errors: "1", warnings: 0 } } },
+	]) {
+		write("before.json", JSON.stringify({ ...report, ...patch }))
+		assert.throws(() => compare(since, report))
+		assert.throws(() => check({ since }))
+	}
+	const { registry, contract, strict, snapshot, selection, settings, ...legacy } = report
+	write("before.json", JSON.stringify(legacy))
+	assert.throws(() => compare(since, report))
+	assert.equal(check({ since }).checkedFiles, 0)
+})

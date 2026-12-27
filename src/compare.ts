@@ -1,13 +1,17 @@
 import { readFileSync } from "node:fs"
-import type { IReport, IDiagnostic } from "./index.js"
-import { ruleCoverage } from "./registry.js"
+import type { IReport } from "./contracts.js"
+import type { IDiagnostic } from "./core.js"
+import { rules, type TRule } from "./core.js"
+import { contract, ruleCoverage, fingerprint } from "./registry.js"
+import { isDeepStrictEqual } from "node:util"
+import { countDiagnostics } from "./statistics.js"
 
 /**
  * Отклоняет сводки и отчёты, по которым нельзя установить полный набор прежних нарушений.
  */
 const validate = (valid: unknown) => {
 	if (!valid) {
-		throw new Error("Для --compare нужен совместимый полный JSON того же проекта, версии и набора правил.")
+		throw new Error("Для --compare и --since нужен совместимый полный JSON без противоречий в итогах.")
 	}
 }
 
@@ -19,62 +23,80 @@ const ids = (report: IReport) => {
 }
 
 /**
- * Восстанавливает индексы по полному набору записей. Не доверяет итоговым счётчикам входного файла.
+ * Сверяет снимок и итоги с полным набором диагностик. Старый формат без метаданных
+ * допускается только для выбора по хешам, когда нет ни одного поля нового контракта.
  */
-const previousIndex = (filename: string, report: IReport) => {
-	const before = JSON.parse(readFileSync(filename, "utf8"))
-	const valid =
-		before?.root === report.root &&
-		before.version === report.version &&
-		before.checkedFiles === before.scannedFiles
-	const complete =
-		Array.isArray(before?.diagnostics) &&
-		before?.unresolved?.length === 0 &&
-		["passed", "failed"].includes(before.status)
-
-	validate(valid)
-	validate(complete)
-	validate(before.statistics)
-	validate(before.files)
-	validate(!before.requestedDiagnostic)
-	validate((before.registry ?? ruleCoverage().registry) === ruleCoverage().registry)
-	validate((before.selection ?? "project") === "project")
-	validate(ids(before) === ids(report))
-	validate(before.rules === report.rules)
+export const validateBaseline = (before: IReport, allowLegacy = false) => {
+	const modern = ["contract", "registry", "selection", "snapshot", "strict", "settings"].some((key) => {
+		return Object.hasOwn(before, key)
+	})
+	const legacy = allowLegacy && !modern
+	if (!legacy) {
+		validate(before.contract === contract)
+		validate(before.registry === ruleCoverage().registry)
+		validate(before.selection === "project")
+		validate(typeof before.strict === "boolean")
+		validate(before.snapshot === fingerprint(before.files))
+		validate(before.settings)
+		validate(typeof before.settings === "object")
+		validate(!Array.isArray(before.settings))
+		for (const hash of Object.values(before.settings)) {
+			validate(typeof hash === "string")
+			validate(/^[a-f0-9]{64}$/.test(hash))
+		}
+	}
+	validate(!Object.hasOwn(before, "requestedDiagnostic"))
+	validate(Array.isArray(before.diagnostics))
+	validate(Array.isArray(before.unresolved))
+	validate(before.unresolved.length === 0)
+	validate(before.checkedFiles === before.scannedFiles)
 	validate(before.scannedFiles > 0)
+	validate(before.files)
+	validate(typeof before.files === "object")
+	validate(!Array.isArray(before.files))
 	validate(Object.keys(before.files).length === before.scannedFiles)
 	for (const hash of Object.values(before.files)) {
 		validate(typeof hash === "string")
-		validate(/^[a-f0-9]{64}$/.test(String(hash)))
+		validate(/^[a-f0-9]{64}$/.test(hash))
+	}
+	const enabled = new Set(Object.keys(before.statistics) as TRule[])
+	validate(enabled.size > 0)
+	validate(enabled.size === before.rules)
+	for (const id of enabled) {
+		validate(Object.hasOwn(rules, id))
 	}
 	const index = new Map<string, IDiagnostic>()
-	const counters = structuredClone(before.statistics)
-	let errors = 0
-
-	for (const item of before.diagnostics as IDiagnostic[]) {
+	for (const item of before.diagnostics) {
+		validate(typeof item.file === "string")
 		validate(Object.hasOwn(before.files, item.file))
-		validate(Object.hasOwn(counters, item.ruleId))
+		validate(Object.hasOwn(before.statistics, item.ruleId))
+		validate(typeof item.id === "string")
 		validate(/^d-[0-9a-f]{16}-[1-9]\d*$/.test(item.id))
 		validate(!index.has(item.id))
 		validate(["error", "warning"].includes(item.severity))
-		const counter = counters[item.ruleId]
-
-		if (item.severity === "error") {
-			errors++
-			counter.errors--
-		} else {
-			counter.warnings--
-		}
 		index.set(item.id, item)
 	}
-	for (const key of Object.keys(counters)) {
-		validate(counters[key].errors === 0)
-		validate(counters[key].warnings === 0)
+	const totals = countDiagnostics(before.diagnostics, enabled)
+	for (const key of ["statistics", "byFile", "byLayer", "byReason", "errors"] as const) {
+		validate(isDeepStrictEqual(totals[key], before[key]))
 	}
-	validate(errors === before.errors)
-	validate(index.size - errors === before.warnings)
+	validate(index.size - totals.errors === before.warnings)
+	const failed = before.errors > 0 || (before.strict && before.warnings > 0)
+	validate(before.status === (failed ? "failed" : "passed"))
 
 	return index
+}
+
+/**
+ * Проверяет совместимость проектов и наборов правил до сравнения.
+ */
+const previousIndex = (filename: string, report: IReport) => {
+	const before = JSON.parse(readFileSync(filename, "utf8"))
+	validate(before?.root === report.root)
+	validate(before.version === report.version)
+	validate(ids(before) === ids(report))
+
+	return validateBaseline(before)
 }
 
 /**

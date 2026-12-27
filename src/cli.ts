@@ -2,7 +2,7 @@
 import { compare } from "./compare.js"
 import { parseArgs } from "node:util"
 import { checkProject, rules, version, explain, type TRule } from "./index.js"
-import { ruleCoverage, contract, fingerprint } from "./registry.js"
+import { ruleCoverage } from "./registry.js"
 import { agentOutput, pageOptions } from "./agent.js"
 import { formatReport, selectDiagnostics } from "./format.js"
 
@@ -322,12 +322,8 @@ const main = () => {
 	if (strictFailure) {
 		report.status = "failed"
 	}
-	const limited = values.changed || values.since || values.path !== undefined || values.layer
-	let selection = limited ? "subset" : "project"
-
-	if (values.affected) {
-		selection = "affected"
-	}
+	report.strict = !!values.strict
+	const { selection } = report
 	const comparison = values.compare ? compare(values.compare, report) : undefined
 	const delta = comparison?.available ? { available: true, ...comparison.totals } : comparison
 
@@ -346,11 +342,7 @@ const main = () => {
 			: delta
 		const result = {
 			...report,
-			contract,
-			strict: !!values.strict,
-			snapshot: fingerprint(report.files),
-			selection,
-			registry: ruleCoverage().registry,
+
 			delta: values.summary ? delta : detail,
 		}
 		console.log(formatReport(result, values.format, values.summary, values.verbose, values.diagnostic))

@@ -1,5 +1,7 @@
 import type { TRule, IDiagnostic } from "./core.js"
 
+export type TSelection = "project" | "affected" | "subset"
+
 export type TStatistics = Partial<Record<TRule | "PARSE", { errors: number; warnings: number }>>
 
 export type TCoverage = Record<string, number>
@@ -9,6 +11,11 @@ export type TCoverage = Record<string, number>
  */
 export interface IReport {
 	version: string
+	contract: string
+	registry: string
+	selection: TSelection
+	strict: boolean
+	snapshot: string
 	root: string
 
 	/**

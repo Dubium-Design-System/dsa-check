@@ -275,7 +275,19 @@ export const checkProject = (options: IOptions): IReport => {
 		timings.graph = performance.now() - graphStart
 	}
 
-	const result = createReport(snapshot, contexts, enabled, coverage, invalid, unresolved, start, settings)
+	const limited = options.changed || options.since || options.path !== undefined || options.layer
+	const selection = options.affected ? "affected" : limited ? "subset" : "project"
+	const result = createReport(
+		snapshot,
+		contexts,
+		enabled,
+		coverage,
+		invalid,
+		unresolved,
+		start,
+		settings,
+		selection,
+	)
 	const incomplete = result.status === "incomplete"
 	const skipFixes = (!options.fix && !options.fixDryRun) || incomplete
 

@@ -1,38 +1,9 @@
+import { contract, ruleCoverage, fingerprint } from "./registry.js"
 import { version, type IContext, type IDiagnostic, type TRule } from "./core.js"
-import type { IReport, TStatistics, TCoverage } from "./contracts.js"
+import type { IReport, TSelection, TCoverage } from "./contracts.js"
 import type { TSnapshot } from "./snapshot.js"
 
-/**
- * Подсчитывает замечания за один проход. В статистику включает и выбранные правила без срабатываний.
- */
-const countDiagnostics = (diagnostics: IDiagnostic[], enabled: ReadonlySet<TRule>) => {
-	let errors = 0
-	const statistics: TStatistics = {}
-
-	for (const rule of enabled) {
-		statistics[rule] = { errors: 0, warnings: 0 }
-	}
-
-	const byFile: Record<string, number> = {}
-	const byLayer: Record<string, number> = {}
-	const byReason: Record<string, number> = {}
-
-	for (const item of diagnostics) {
-		const count = (statistics[item.ruleId] ??= { errors: 0, warnings: 0 })
-		count[item.severity === "error" ? "errors" : "warnings"]++
-		if (item.severity === "error") {
-			errors++
-		}
-
-		const layer = item.file.startsWith("src/") ? item.file.split("/")[1] : "other"
-		byFile[item.file] = (byFile[item.file] ?? 0) + 1
-		byLayer[layer] = (Object.hasOwn(byLayer, layer) ? byLayer[layer] : 0) + 1
-		byReason[item.reason] = (byReason[item.reason] ?? 0) + 1
-	}
-
-	return { errors, statistics, byFile, byLayer, byReason }
-}
-
+import { countDiagnostics } from "./statistics.js"
 /**
  * Собирает отчёт по выборке. Отмечает проверку как неполную при ошибках
  * кодировки, синтаксиса или разрешения локальных импортов в проекте.
@@ -46,6 +17,7 @@ export const createReport = (
 	unresolved: string[],
 	start: number,
 	settings: Record<string, string>,
+	selection: TSelection,
 ): IReport => {
 	const { root, paths, selected, files, timings } = snapshot
 
@@ -88,6 +60,11 @@ export const createReport = (
 		statistics,
 		coverage,
 		version,
+		contract,
+		registry: ruleCoverage().registry,
+		strict: false,
+		snapshot: fingerprint(files),
+		selection,
 		root,
 		status: incomplete ? "incomplete" : errors ? "failed" : "passed",
 		rules: enabled.size,

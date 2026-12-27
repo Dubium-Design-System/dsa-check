@@ -3,6 +3,7 @@ import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
+import { validateBaseline } from "./compare.js"
 import { version } from "./core.js"
 import type { IOptions } from "./contracts.js"
 
@@ -130,6 +131,8 @@ const readBaseline = (filename: string, root: string) => {
 	if (missingHashes) {
 		throw new Error("В отчёте --since отсутствуют или повреждены контрольные суммы файлов.")
 	}
+
+	validateBaseline(baseline, true)
 
 	return { files: baseline.files as Record<string, string>, settings: baseline.settings as unknown }
 }
