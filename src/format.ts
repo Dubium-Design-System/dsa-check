@@ -125,7 +125,7 @@ const formatAI = (report: IReport, verbose: boolean, diagnostics: TNumbered[]) =
 /**
  * Нумерует замечания до отбора по номеру или идентификатору. Сообщает, если запрошенного замечания нет.
  */
-const selectDiagnostics = (report: IReport, requested?: string) => {
+export const selectDiagnostics = (report: IReport, requested?: string) => {
 	/**
 	 * Оставляет весь список или одно замечание с запрошенным номером либо идентификатором.
 	 */

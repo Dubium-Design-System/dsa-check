@@ -2,11 +2,13 @@
 import { parseArgs } from "node:util"
 import { checkProject, rules, version, explain, type TRule } from "./index.js"
 import { ruleCoverage } from "./registry.js"
-import { formatReport } from "./format.js"
+import { agentOutput, pageOptions } from "./agent.js"
+import { formatReport, selectDiagnostics } from "./format.js"
 
 const help = [
 	"Использование: dsa-check [check] [каталог] [параметры]",
-	"  --format text|json|markdown|ai   Формат вывода",
+	"  --format text|json|markdown|ai|agent   Формат вывода",
+	"  --limit N --offset N            Страница agent, по умолчанию 10 с позиции 0",
 	"  --only ID[,ID]                 Только выбранные правила",
 	"  --exclude ID[,ID]              Исключить правила",
 	"  --explain ID                   Назначение, источник и рекомендация",
@@ -61,6 +63,8 @@ const readArguments = () => {
 		allowPositionals: true,
 		options: {
 			format: { type: "string", default: "text" },
+			limit: { type: "string" },
+			offset: { type: "string" },
 			only: { type: "string", multiple: true },
 			exclude: { type: "string", multiple: true },
 			explain: { type: "string" },
@@ -117,7 +121,7 @@ const parseCommand = () => {
 		throw new Error("Выберите один режим справки, версии, списка или объяснения правил.")
 	}
 
-	const formats = modesUsed.length ? ["text", "json"] : ["text", "json", "markdown", "ai"]
+	const formats = modesUsed.length ? ["text", "json"] : ["text", "json", "markdown", "ai", "agent"]
 	const invalidFormat = !formats.includes(values.format)
 
 	if (invalidFormat) {
@@ -137,6 +141,21 @@ const parseCommand = () => {
 
 	if (incompatibleFlags) {
 		throw new Error("Параметры проверки несовместимы со справочным режимом.")
+	}
+
+	const page = seen.has("offset") || seen.has("limit")
+	const incompatiblePage = values.format !== "agent" || values.diagnostic || values.summary || values.fix
+	const invalidPage = page && incompatiblePage
+
+	if (invalidPage) {
+		throw new Error("Параметры страницы требуют --format agent без фильтра замечания, записи и сводки.")
+	}
+
+	if (values.format === "agent") {
+		pageOptions(values)
+		if (values["fix-dry-run"]) {
+			throw new Error("Для просмотра исправлений используйте --format json.")
+		}
 	}
 
 	const invalidVerbose = values.verbose && (values.format !== "ai" || values.summary)
@@ -280,7 +299,18 @@ const main = () => {
 	if (strictFailure) {
 		report.status = "failed"
 	}
-	console.log(formatReport(report, values.format, values.summary, values.verbose, values.diagnostic))
+	if (values.format === "agent") {
+		const limited = values.changed || values.since || values.path !== undefined || values.layer
+		const data = agentOutput(
+			report,
+			selectDiagnostics(report, values.diagnostic),
+			limited ? "subset" : "project",
+			values,
+		)
+		console.log(JSON.stringify(data))
+	} else {
+		console.log(formatReport(report, values.format, values.summary, values.verbose, values.diagnostic))
+	}
 	if (report.status === "incomplete") {
 		process.exitCode = 2
 	} else if (hasBlockingDiagnostics) {

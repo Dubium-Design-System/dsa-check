@@ -26,3 +26,35 @@ test("DC-002. Coverage contains every rule exactly once and distinguishes manual
 	}
 	assert.equal(run("--coverage", "--fix").status, 2)
 })
+test("DC-003. Pages preserve totals, status and file identity without source", (t) => {
+	const { run, root, write } = fixture(t, {
+		"src/example.ts": "const veryPrivateName=true; if(veryPrivateName) act(); if(veryPrivateName) act()",
+	})
+	const read = (...args) => {
+		const response = run("--format", "agent", "--only", "DSA-STYLE-005", ...args)
+		assert.equal(response.status, 1, response.stderr)
+		assert.ok(!response.stdout.includes("veryPrivateName") && !response.stdout.includes(root))
+		return JSON.parse(response.stdout)
+	}
+	const first = read("--limit", "1")
+	const second = read("--offset", String(first.nextOffset))
+	assert.equal(first.nextOffset, 1)
+	assert.equal(second.nextOffset, null)
+	assert.equal(first.snapshot, second.snapshot)
+	assert.notEqual(first.items[0].id, second.items[0].id)
+	assert.deepEqual(first.statistics["DSA-STYLE-005"], [2, 0])
+	const detail = read("--diagnostic", first.items[0].id)
+	assert.ok(detail.items[0].action && detail.items[0].preserve.length)
+	assert.equal(detail.errors, 2)
+	assert.equal(read("--summary").items, undefined)
+	assert.equal(read("--path", "src").selection, "subset")
+	write("src/example.ts", "if(true) act()")
+	assert.notEqual(first.snapshot, read().snapshot)
+	for (const args of [
+		["--limit", "0"],
+		["--limit", "51"],
+		["--offset", "9"],
+		["--diagnostic", "unknown"],
+	])
+		assert.equal(run("--format", "agent", ...args).status, 2)
+})
