@@ -144,6 +144,15 @@ test("A local function named require does not create a module edge", (t) => {
 	})
 	assert.equal(check({ only: ["DSA-ARCH-002"] }).errors, 0)
 })
+test("Shadowed require stays local even with style-only filters", (t) => {
+	const { check } = fixture(t, {
+		"a.ts": "export {}; const require=(name:string)=>name;(require)('./missing');if(true) run()",
+	})
+	const result = check({ only: ["DSA-STYLE-005"] })
+	assert.equal(result.status, "failed")
+	assert.deepEqual(result.unresolved, [])
+	assert.equal(result.errors, 1)
+})
 
 test("TSDoc inheritance boundaries invalidate an otherwise unchanged graph", (t) => {
 	const schema = "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json"

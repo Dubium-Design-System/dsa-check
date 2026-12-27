@@ -60,7 +60,7 @@ export const createAnalysis = (
 	const requiresBindings =
 		localSymbols ||
 		[...sources.values()].some((content) => {
-			return /\brequire\s*\(|\bfrom\s*["'](?:react|mobx-react(?:-lite)?)["']/.test(content)
+			return /\brequire\b|\bfrom\s*["'](?:react|mobx-react(?:-lite)?)["']/.test(content)
 		})
 	const checkerStart = performance.now()
 	const checker = requiresBindings ? program.getTypeChecker() : undefined
