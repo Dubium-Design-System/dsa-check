@@ -49,7 +49,13 @@ const position = (item: IDiagnostic, detail: boolean) => {
 /**
  * Считает итог всей выборки независимо от отображаемой страницы.
  */
-export const agentOutput = (report: IReport, diagnostics: IDiagnostic[], selection: string, options: IPage) => {
+export const agentOutput = (
+	report: IReport,
+	diagnostics: IDiagnostic[],
+	selection: string,
+	options: IPage,
+	changes?: ReadonlyMap<string, string>,
+) => {
 	const { version, status, scannedFiles, checkedFiles, errors, warnings, fixed, files } = report
 	const { limit, offset } = pageOptions(options)
 	const end = offset + limit
@@ -62,7 +68,7 @@ export const agentOutput = (report: IReport, diagnostics: IDiagnostic[], selecti
 	const items = options.summary
 		? undefined
 		: diagnostics.slice(offset, end).map((item) => {
-				return position(item, !!options.diagnostic)
+				return { ...position(item, !!options.diagnostic), change: changes?.get(item.id) }
 			})
 	const totals = Object.entries(report.statistics).map(([id, count]) => {
 		return [id, [count.errors, count.warnings]]

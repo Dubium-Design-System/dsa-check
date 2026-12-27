@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { compare } from "./compare.js"
 import { parseArgs } from "node:util"
 import { checkProject, rules, version, explain, type TRule } from "./index.js"
 import { ruleCoverage } from "./registry.js"
@@ -14,6 +15,7 @@ const help = [
 	"  --explain ID                   Назначение, источник и рекомендация",
 	"  --summary                      Статистика без списка замечаний",
 	"  --changed                     Изменённые файлы Git и новые файлы",
+	"  --compare before.json           Изменения диагностик полного отчёта (agent, json)",
 	"  --since previous.json         Сравнение с отчётом вместо Git",
 	"  --fix                         Исправить скобки и простые возвраты",
 	"  --strict                      Учитывать предупреждения при выходе",
@@ -70,6 +72,7 @@ const readArguments = () => {
 			explain: { type: "string" },
 			summary: { type: "boolean" },
 			changed: { type: "boolean" },
+			compare: { type: "string" },
 			since: { type: "string" },
 			fix: { type: "boolean" },
 			"fix-dry-run": { type: "boolean" },
@@ -141,6 +144,22 @@ const parseCommand = () => {
 
 	if (incompatibleFlags) {
 		throw new Error("Параметры проверки несовместимы со справочным режимом.")
+	}
+
+	const compareMode = seen.has("compare")
+	const incompatibleCompare =
+		!values.compare ||
+		!["agent", "json"].includes(values.format) ||
+		values.since !== undefined ||
+		values.path !== undefined ||
+		values.layer !== undefined ||
+		values.changed ||
+		values.fix ||
+		values["fix-dry-run"]
+	const invalidCompare = compareMode && incompatibleCompare
+
+	if (invalidCompare) {
+		throw new Error("Для --compare выберите полный запуск --format agent или json без правок.")
 	}
 
 	const page = seen.has("offset") || seen.has("limit")
@@ -299,17 +318,31 @@ const main = () => {
 	if (strictFailure) {
 		report.status = "failed"
 	}
+	const limited = values.changed || values.since || values.path !== undefined || values.layer
+	const selection = limited ? "subset" : "project"
+	const comparison = values.compare ? compare(values.compare, report) : undefined
+	const delta = comparison?.available ? { available: true, ...comparison.totals } : comparison
+
 	if (values.format === "agent") {
-		const limited = values.changed || values.since || values.path !== undefined || values.layer
 		const data = agentOutput(
 			report,
 			selectDiagnostics(report, values.diagnostic),
-			limited ? "subset" : "project",
+			selection,
 			values,
+			comparison?.changes,
 		)
-		console.log(JSON.stringify(data))
+		console.log(JSON.stringify({ ...data, delta }))
 	} else {
-		console.log(formatReport(report, values.format, values.summary, values.verbose, values.diagnostic))
+		const detail = comparison?.available
+			? { ...delta, resolvedIds: comparison.resolved, changes: Object.fromEntries(comparison.changes) }
+			: delta
+		const result = {
+			...report,
+			selection,
+			registry: ruleCoverage().registry,
+			delta: values.summary ? delta : detail,
+		}
+		console.log(formatReport(result, values.format, values.summary, values.verbose, values.diagnostic))
 	}
 	if (report.status === "incomplete") {
 		process.exitCode = 2
