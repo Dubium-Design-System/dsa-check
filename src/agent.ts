@@ -1,4 +1,5 @@
 import type { IReport, IDiagnostic } from "./index.js"
+import { explain } from "./explain.js"
 import { contract, ruleCoverage, fingerprint } from "./registry.js"
 
 interface IPage {
@@ -40,7 +41,9 @@ export const pageOptions = (options: IPage) => {
  */
 const position = (item: IDiagnostic, detail: boolean) => {
 	const { id, ruleId, file, line, column, endLine, endColumn, reason, severity, fixable } = item
-	const { action, preserve, risk, confidence, ownerRange } = item
+	const { preserve, risk, confidence, ownerRange } = item
+	const action =
+		ruleId === "PARSE" ? "Исправьте синтаксис и повторите проверку." : explain(ruleId).recommendation
 	const extra = detail ? { action, preserve, risk, confidence, ownerRange } : {}
 
 	return { id, ruleId, file, line, column, endLine, endColumn, reason, severity, fixable, ...extra }

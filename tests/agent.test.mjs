@@ -58,3 +58,20 @@ test("DC-003. Pages preserve totals, status and file identity without source", (
 	])
 		assert.equal(run("--format", "agent", ...args).status, 2)
 })
+
+test("Agent details exclude literals, identifiers and custom tags from diagnostic messages", (t) => {
+	const { run, write } = fixture(t, { "a.ts": "export {}" })
+	for (const [rule, source] of [
+		["DSA-STYLE-004", "const { cfg = load('" + "privateMarker".repeat(3000) + "') } = values"],
+		["DSA-STYLE-001", "function privateMarker() {return 1}"],
+		["DSA-TSDOC-002", "/**\n * @privateMarker\n */\nexport const value=1"],
+		["DSA-STYLE-005", "const privateMarker = ;"],
+	]) {
+		write("a.ts", source)
+		const result = run("--format", "agent", "--only", rule, "--diagnostic", "1")
+		const detail = JSON.parse(result.stdout)
+		assert.ok(detail.items[0].action)
+		assert.ok(!result.stdout.includes("privateMarker"))
+		assert.ok(result.stdout.length < 2000)
+	}
+})
