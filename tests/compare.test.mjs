@@ -85,3 +85,21 @@ test("Invalid totals, status and provenance cannot support regression claims", (
 	assert.throws(() => compare(since, report))
 	assert.equal(check({ since }).checkedFiles, 0)
 })
+
+test("Malformed diagnostic keys and gaps in occurrence numbers reject the baseline", (t) => {
+	const { root, check, write } = fixture(t, { "a.ts": "if(true) run()" })
+	const report = check({ only: ["DSA-STYLE-005"] })
+	const since = join(root, "before.json")
+	const [issue] = report.diagnostics
+	write("a.ts", "if(true){run()}")
+	const after = check({ only: ["DSA-STYLE-005"] })
+	for (const patch of [
+		{ ruleId: [issue.ruleId] },
+		{ reason: [issue.reason] },
+		{ id: issue.id.replace(/-1$/, "-2") },
+	]) {
+		write("before.json", JSON.stringify({ ...report, diagnostics: [{ ...issue, ...patch }] }))
+		assert.throws(() => compare(since, after))
+		assert.throws(() => check({ since }))
+	}
+})

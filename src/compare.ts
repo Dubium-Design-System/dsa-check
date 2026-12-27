@@ -69,12 +69,23 @@ export const validateBaseline = (before: IReport, allowLegacy = false) => {
 	for (const item of before.diagnostics) {
 		validate(typeof item.file === "string")
 		validate(Object.hasOwn(before.files, item.file))
+		validate(typeof item.ruleId === "string")
+		validate(typeof item.reason === "string")
+		validate(item.reason.length > 0)
 		validate(Object.hasOwn(before.statistics, item.ruleId))
 		validate(typeof item.id === "string")
 		validate(/^d-[0-9a-f]{16}-[1-9]\d*$/.test(item.id))
 		validate(!index.has(item.id))
 		validate(["error", "warning"].includes(item.severity))
 		index.set(item.id, item)
+	}
+	for (const id of index.keys()) {
+		const [prefix, hash, counter] = id.split("-")
+		const occurrence = Number(counter)
+		validate(Number.isSafeInteger(occurrence))
+		if (occurrence > 1) {
+			validate(index.has([prefix, hash, occurrence - 1].join("-")))
+		}
 	}
 	const totals = countDiagnostics(before.diagnostics, enabled)
 	for (const key of ["statistics", "byFile", "byLayer", "byReason", "errors"] as const) {
