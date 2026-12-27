@@ -144,3 +144,24 @@ test("A local function named require does not create a module edge", (t) => {
 	})
 	assert.equal(check({ only: ["DSA-ARCH-002"] }).errors, 0)
 })
+
+test("TSDoc inheritance boundaries invalidate an otherwise unchanged graph", (t) => {
+	const schema = "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json"
+	const { root, write, check } = fixture(t, {
+		"a.ts": "export {}",
+		"inner/b.ts": "/**\n * @teamTag\n */\nexport const value=1",
+		"tsdoc.json": JSON.stringify({
+			$schema: schema,
+			tagDefinitions: [{ tagName: "@teamTag", syntaxKind: "modifier" }],
+		}),
+	})
+	const only = ["DSA-TSDOC-002"]
+	const before = check({ only })
+	const since = join(root, "before.json")
+	assert.equal(before.errors, 0)
+	write("before.json", JSON.stringify(before))
+	write("inner/package.json", "{}")
+	const after = check({ only, since, affected: true })
+	assert.equal(after.checkedFiles, 2)
+	assert.equal(after.errors, 1)
+})

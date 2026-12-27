@@ -42,7 +42,7 @@ export const validateBaseline = (before: IReport, allowLegacy = false) => {
 		validate(!Array.isArray(before.settings))
 		for (const hash of Object.values(before.settings)) {
 			validate(typeof hash === "string")
-			validate(/^[a-f0-9]{64}$/.test(hash))
+			validate(/^(?:[a-f0-9]{64}|absent|directory)$/.test(hash))
 		}
 	}
 	validate(!Object.hasOwn(before, "requestedDiagnostic"))

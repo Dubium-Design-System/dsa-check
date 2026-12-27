@@ -1,6 +1,6 @@
 import path from "node:path"
 import { createHash } from "node:crypto"
-import { readFileSync } from "node:fs"
+import { readFileSync, statSync } from "node:fs"
 import { documentParsers } from "./documentation.js"
 import ts from "typescript"
 import { contextFor, rules, version, type TRule, type IContext } from "./core.js"
@@ -258,11 +258,22 @@ export const checkProject = (options: IOptions): IReport => {
 
 	const settings: Record<string, string> = {}
 	for (const name of [...dependencies].sort()) {
-		settings[path.relative(root, name)] = createHash("sha256").update(readFileSync(name)).digest("hex")
+		const entry = statSync(name, { throwIfNoEntry: false })
+		const relative = path.relative(root, name) || "."
+		settings[relative] = !entry
+			? "absent"
+			: entry.isDirectory()
+				? "directory"
+				: createHash("sha256").update(readFileSync(name)).digest("hex")
 	}
 
+	const previous = snapshot.previousSettings
 	const changedSettings =
-		options.affected && options.since && JSON.stringify(snapshot.previousSettings) !== JSON.stringify(settings)
+		options.affected &&
+		options.since &&
+		Object.entries(settings).some(([name, value]) => {
+			return previous?.[name] !== value
+		})
 	if (changedSettings) {
 		for (const file of snapshot.paths) {
 			selected.add(file)

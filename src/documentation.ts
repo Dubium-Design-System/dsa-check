@@ -29,6 +29,16 @@ export const documentParsers = (root: string, files = new Set<string>()) => {
 	const cache = new Map<string, TSDocParser>()
 
 	/**
+	 * Учитывает появление и удаление границы наследования настроек комментариев.
+	 */
+	const boundaryExists = (folder: string, name: string) => {
+		const boundary = path.join(folder, name)
+		files.add(boundary)
+
+		return fs.existsSync(boundary)
+	}
+
+	/**
 	 * Подбирает tsdoc.json для папки и запоминает результат. Останавливает
 	 * поиск на границе пакета, проекта TypeScript или корневого каталога.
 	 */
@@ -40,6 +50,7 @@ export const documentParsers = (root: string, files = new Set<string>()) => {
 		}
 
 		const file = path.join(folder, "tsdoc.json")
+		files.add(file)
 		let parser = defaultParser
 
 		if (fs.existsSync(file)) {
@@ -68,9 +79,8 @@ export const documentParsers = (root: string, files = new Set<string>()) => {
 			const checkParent =
 				folder !== root &&
 				path.dirname(folder) !== folder &&
-				!["package.json", "tsconfig.json"].some((name) => {
-					return fs.existsSync(path.join(folder, name))
-				})
+				!boundaryExists(folder, "package.json") &&
+				!boundaryExists(folder, "tsconfig.json")
 
 			if (checkParent) {
 				parser = forFolder(path.dirname(folder))

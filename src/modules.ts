@@ -1,5 +1,4 @@
 import path from "node:path"
-import fs from "node:fs"
 import ts from "typescript"
 import { unwrap } from "./ast.js"
 import { externalBinding, type IContext } from "./core.js"
@@ -15,11 +14,28 @@ export const optionsFor = (root: string, settings = new Set<string>()): ts.Compi
 		jsx: ts.JsxEmit.Preserve,
 		paths: { "@/*": [path.join(root, "src/*")] },
 	}
+	/**
+	 * Учитывает и отсутствующие кандидаты. Новый пакет ближе к проекту может изменить разрешение extends.
+	 */
+	const fileExists = (name: string) => {
+		settings.add(path.resolve(name))
+
+		return ts.sys.fileExists(name)
+	}
+
+	/**
+	 * Запоминает каталоги поиска, в том числе пока отсутствующие node_modules.
+	 */
+	const directoryExists = (name: string) => {
+		settings.add(path.resolve(name))
+
+		return ts.sys.directoryExists(name)
+	}
 	const file = ["tsconfig.app.json", "tsconfig.json", "jsconfig.json"]
 		.map((name) => {
 			return path.join(root, name)
 		})
-		.find(fs.existsSync)
+		.find(fileExists)
 
 	if (!file) {
 		return options
@@ -43,7 +59,13 @@ export const optionsFor = (root: string, settings = new Set<string>()): ts.Compi
 		throw new Error(ts.flattenDiagnosticMessageText(configuration.error.messageText, "\n"))
 	}
 
-	const parsed = ts.parseJsonConfigFileContent(configuration.config, { ...ts.sys, readFile }, root, {}, file)
+	const parsed = ts.parseJsonConfigFileContent(
+		configuration.config,
+		{ ...ts.sys, readFile, fileExists, directoryExists },
+		root,
+		{},
+		file,
+	)
 
 	/**
 	 * Отделяет ошибки настройки от сообщений о пустом наборе входных файлов и устаревших параметрах.

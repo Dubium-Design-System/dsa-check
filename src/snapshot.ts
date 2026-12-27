@@ -134,7 +134,10 @@ const readBaseline = (filename: string, root: string) => {
 
 	validateBaseline(baseline, true)
 
-	return { files: baseline.files as Record<string, string>, settings: baseline.settings as unknown }
+	return {
+		files: baseline.files as Record<string, string>,
+		settings: baseline.settings as Record<string, string> | undefined,
+	}
 }
 
 /**

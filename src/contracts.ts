@@ -40,7 +40,8 @@ export interface IReport {
 	 */
 	files: Record<string, string>
 	/**
-	 * Контрольные суммы прочитанных настроек TypeScript и TSDoc. Используются только локально.
+	 * Контрольные суммы настроек TypeScript и TSDoc. Для каталогов и отсутствующих кандидатов
+	 * сохраняются отметки directory и absent. Используются только локально.
 	 */
 	settings: Record<string, string>
 	errors: number
