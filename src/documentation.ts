@@ -5,6 +5,12 @@ import { createRequire } from "node:module"
 import { TextRange, TSDocParser, TSDocConfiguration } from "@microsoft/tsdoc"
 import { enabledRule, type IContext } from "./core.js"
 
+interface IResolution {
+	basedir: string
+	isFile: (name: string) => boolean
+	isDirectory: (name: string) => boolean
+}
+
 const defaultParser = new TSDocParser()
 const requireModule = createRequire(import.meta.url)
 
@@ -27,6 +33,38 @@ export const isPackageComment = (raw: string) => {
  */
 export const documentParsers = (root: string, files = new Set<string>()) => {
 	const cache = new Map<string, TSDocParser>()
+
+	/**
+	 * Повторяет поиск TSDoc через тот же механизм разрешения и запоминает кандидатов.
+	 * Новый файл в ближайшем пакете может заменить прежнюю конфигурацию без её изменения.
+	 */
+	const traceParent = (file: string, reference: string, expected: string) => {
+		const resolve = requireModule("resolve") as { sync: (id: string, options: IResolution) => string }
+		const target = resolve.sync(reference, {
+			basedir: path.dirname(file),
+			/**
+			 * Запоминает проверенный путь к файлу, даже если его пока нет.
+			 */
+			isFile: (name) => {
+				files.add(path.resolve(name))
+
+				return ts.sys.fileExists(name)
+			},
+			/**
+			 * Учитывает появление более близкого каталога с настройками.
+			 */
+			isDirectory: (name) => {
+				files.add(path.resolve(name))
+
+				return ts.sys.directoryExists(name)
+			},
+		})
+		const changed = path.resolve(target) !== path.resolve(expected)
+
+		if (changed) {
+			throw new Error("Изменился путь к родительской конфигурации TSDoc. Повторите проверку.")
+		}
+	}
 
 	/**
 	 * Учитывает появление и удаление границы наследования настроек комментариев.
@@ -67,7 +105,8 @@ export const documentParsers = (root: string, files = new Set<string>()) => {
 			const pending = new Set([settings])
 			for (const current of pending) {
 				files.add(current.filePath)
-				for (const parent of current.extendsFiles) {
+				for (const [index, parent] of current.extendsFiles.entries()) {
+					traceParent(current.filePath, current.extendsPaths[index], parent.filePath)
 					pending.add(parent)
 				}
 			}
