@@ -91,3 +91,22 @@ test("Missing local module with a dotted name stops comparison and writes", (t) 
 	assert.equal(fix.fixed, 0)
 	assert.equal(fix.files["a.ts"], before.files["a.ts"])
 })
+
+for (const loader of ["import", "require"]) {
+	test("Parenthesized " + loader + " literal keeps cycles and transitive consumers", (t) => {
+		const { root, check, write } = fixture(t, {
+			"a.ts": "import './b'",
+			"b.ts": loader + "((('./a')));if(true) act()",
+		})
+		const only = ["DSA-ARCH-002", "DSA-STYLE-005"]
+		const before = check({ only })
+		assert.equal(before.errors, 2)
+		write("base.json", JSON.stringify(before))
+		write("a.ts", "import './b';export {}")
+		const after = check({ only, since: join(root, "base.json"), affected: true })
+		assert.equal(after.checkedFiles, 2)
+		assert.deepEqual(after.statistics, before.statistics)
+		write("b.ts", loader + "((variable));if(true) act()")
+		assert.equal(check({ only }).statistics[only[0]].errors, 0)
+	})
+}

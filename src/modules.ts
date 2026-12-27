@@ -1,6 +1,7 @@
 import path from "node:path"
 import fs from "node:fs"
 import ts from "typescript"
+import { unwrap } from "./ast.js"
 import { externalBinding, type IContext } from "./core.js"
 
 /**
@@ -93,7 +94,9 @@ export const dependency = (node: ts.Node, context: IContext) => {
 				externalBinding(node.expression, context)))
 
 	if (isRuntimeImport) {
-		return node.arguments[0]
+		const argument = node.arguments[0]
+
+		return argument && unwrap(argument)
 	}
 }
 
