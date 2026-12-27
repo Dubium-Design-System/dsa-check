@@ -142,28 +142,16 @@ const hasSourceErrors = (context: IContext, program: ts.Program, snapshot: TSnap
 }
 
 /**
- * Создаёт контекст для каждого файла графа. Запускает локальные правила только для
- * выбранных файлов с корректной кодировкой UTF-8 и без синтаксических ошибок.
+ * Подготавливает узлы графа до определения итоговой выборки потребителей.
  */
-const inspectSources = (
+const createContexts = (
 	snapshot: TSnapshot,
 	analysis: ReturnType<typeof createAnalysis>,
 	enabled: ReadonlySet<TRule>,
 ) => {
-	const { root, paths, selected, timings } = snapshot
-	const { program, checker, parserFor } = analysis
-	const { jsxProps, deprecated, constructedFunctions } = collectProjectFacts(snapshot, analysis, enabled)
-	const coverage: TCoverage = {
-		variables: 0,
-		arrows: 0,
-		imports: 0,
-		branches: 0,
-		ternaries: 0,
-		types: 0,
-		displayNames: 0,
-	}
+	const { root, paths, timings } = snapshot
+	const { program, checker } = analysis
 	const contexts = new Map<string, IContext>()
-	let invalid = false
 
 	for (const file of paths) {
 		const source = program.getSourceFile(path.join(root, file))
@@ -174,6 +162,37 @@ const inspectSources = (
 
 		const context = contextFor(file, source, enabled, checker)
 		context.timings = timings
+		contexts.set(file, context)
+	}
+
+	return contexts
+}
+
+/**
+ * Проверяет синтаксис всех файлов. Запускает локальные правила и подсчёт конструкций
+ * только после расширения выборки по графу импортов.
+ */
+const inspectSources = (
+	contexts: Map<string, IContext>,
+	snapshot: TSnapshot,
+	analysis: ReturnType<typeof createAnalysis>,
+	enabled: ReadonlySet<TRule>,
+) => {
+	const { selected } = snapshot
+	const { program, parserFor } = analysis
+	const { jsxProps, deprecated, constructedFunctions } = collectProjectFacts(snapshot, analysis, enabled)
+	const coverage: TCoverage = {
+		variables: 0,
+		arrows: 0,
+		imports: 0,
+		branches: 0,
+		ternaries: 0,
+		types: 0,
+		displayNames: 0,
+	}
+	let invalid = false
+	for (const [file, context] of contexts) {
+		const { source } = context
 		context.constructedFunctions = constructedFunctions
 		context.isStandardLibrary = program.isSourceFileDefaultLibrary
 		context.jsxProps = jsxProps
@@ -181,7 +200,6 @@ const inspectSources = (
 		if (deprecated) {
 			context.imports = importNames(source)
 		}
-		contexts.set(file, context)
 
 		if (hasSourceErrors(context, program, snapshot)) {
 			invalid = true
@@ -196,7 +214,7 @@ const inspectSources = (
 		}
 	}
 
-	return { contexts, coverage, invalid }
+	return { coverage, invalid }
 }
 
 /**
@@ -265,9 +283,7 @@ export const checkProject = (options: IOptions): IReport => {
 		})
 	}
 
-	const expand = options.affected && selected.size > 0
-	const inputs = expand ? { ...snapshot, selected: new Set(snapshot.paths) } : snapshot
-	const { contexts, coverage, invalid } = inspectSources(inputs, analysis, enabled)
+	const contexts = createContexts(snapshot, analysis, enabled)
 	const graphStart = performance.now()
 	const unresolved = inspectGraph(root, contexts, selected, configuration, enabled, options.affected)
 
@@ -275,6 +291,7 @@ export const checkProject = (options: IOptions): IReport => {
 		timings.graph = performance.now() - graphStart
 	}
 
+	const { coverage, invalid } = inspectSources(contexts, snapshot, analysis, enabled)
 	const limited = options.changed || options.since || options.path !== undefined || options.layer
 	const selection = options.affected ? "affected" : limited ? "subset" : "project"
 	const result = createReport(

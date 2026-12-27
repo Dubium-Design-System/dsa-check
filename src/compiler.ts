@@ -31,13 +31,14 @@ export const createAnalysis = (
 		composite: false,
 		tsBuildInfoFile: undefined,
 	}
+	const hasCandidates = selected.size > 0 || options.affected === true
 	const semantic =
-		selected.size > 0 &&
+		hasCandidates &&
 		[...enabled].some((id) => {
 			return /^(DSA-STYLE-00[1236789]|DSA-REACT-|DSA-DATA-00[123]|DSA-ARCH-00[13]|DSA-TSDOC-003)/.test(id)
 		})
 	const localSymbols =
-		selected.size > 0 &&
+		hasCandidates &&
 		(semantic ||
 			[...enabled].some((id) => {
 				return /^(DSA-STYLE-004|DSA-DATA-005|DSA-ARCH-002)$/.test(id)

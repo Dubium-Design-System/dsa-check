@@ -110,3 +110,29 @@ for (const loader of ["import", "require"]) {
 		assert.equal(check({ only }).statistics[only[0]].errors, 0)
 	})
 }
+
+test("Coverage matches the selected files, even after fallback from an empty selection", (t) => {
+	const { root, check, write } = fixture(t, {
+		"a.ts": "import './types'",
+		"types.d.ts": "export {}",
+		"b.ts": "if(true) run()",
+	})
+	const only = ["DSA-STYLE-005"]
+	const since = join(root, "before.json")
+	const baseline = check({ only })
+	assert.equal(baseline.status, "failed")
+	write("before.json", JSON.stringify(baseline))
+	write("a.ts", "import './types';export {}")
+	const one = check({ only, since, affected: true })
+	assert.equal(one.checkedFiles, 1)
+	assert.deepEqual(one.coverage, check({ only, path: "a.ts" }).coverage)
+	write("a.ts", "import './types'")
+	unlinkSync(join(root, "types.d.ts"))
+	const expanded = check({ only, since, affected: true })
+	const all = check({ only })
+	assert.equal(expanded.status, "incomplete")
+	assert.equal(expanded.checkedFiles, 2)
+	assert.equal(expanded.errors, 1)
+	assert.deepEqual(expanded.coverage, all.coverage)
+	assert.deepEqual(expanded.diagnostics, all.diagnostics)
+})
