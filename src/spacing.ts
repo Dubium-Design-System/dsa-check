@@ -293,13 +293,20 @@ export const spacing = (list: readonly ts.Node[], context: IContext, jsx = false
 		if (expectedSpacing) {
 			continue
 		}
+		// Добавляем только перевод строки в уже существующий межстрочный промежуток.
+		const newline = /^[\t ]*(\r?\n)[\t ]*$/.exec(gap)?.[1]
+		const canInsert = beforeReturn && !jsx && newline
+		const edit = canInsert
+			? { start: previous.end, end: current.getStart(), before: newline, after: "" }
+			: undefined
+
 		context.report(
 			jsx ? "DSA-REACT-008" : "DSA-STYLE-009",
 			current,
 			jsx
 				? "Отделите соседние самостоятельные элементы JSX одной пустой строкой."
 				: "Проверьте границу смысловых блоков. Между самостоятельными блоками нужна одна пустая строка.",
-			undefined,
+			edit,
 			{
 				reason: jsx
 					? "jsx-siblings"
