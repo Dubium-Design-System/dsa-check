@@ -208,6 +208,14 @@ const inspectSources = (
  */
 export const checkProject = (options: IOptions): IReport => {
 	const start = performance.now()
+	const unsafeImpact =
+		options.affected &&
+		(options.path !== undefined || options.layer !== undefined || options.fix || options.fixDryRun)
+
+	if (unsafeImpact) {
+		throw new Error("Режим --affected несовместим с --path, --layer и исправлениями.")
+	}
+
 	const conflictingModes = options.fix && options.fixDryRun
 
 	if (conflictingModes) {
@@ -233,9 +241,11 @@ export const checkProject = (options: IOptions): IReport => {
 		})
 	}
 
-	const { contexts, coverage, invalid } = inspectSources(snapshot, analysis, enabled)
+	const expand = options.affected && selected.size > 0
+	const inputs = expand ? { ...snapshot, selected: new Set(snapshot.paths) } : snapshot
+	const { contexts, coverage, invalid } = inspectSources(inputs, analysis, enabled)
 	const graphStart = performance.now()
-	const unresolved = inspectGraph(root, contexts, selected, configuration, enabled)
+	const unresolved = inspectGraph(root, contexts, selected, configuration, enabled, options.affected)
 
 	if (timings) {
 		timings.graph = performance.now() - graphStart

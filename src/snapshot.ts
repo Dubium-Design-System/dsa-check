@@ -82,16 +82,7 @@ const readChanged = (root: string) => {
 		}
 
 		const files = git(["ls-files", "-z", "--modified", "--others", "--exclude-standard", "--", "."])
-		const staged = git([
-			"diff",
-			"--cached",
-			"--relative",
-			"--name-only",
-			"--diff-filter=ACMRT",
-			"-z",
-			"--",
-			".",
-		])
+		const staged = git(["diff", "--cached", "--relative", "--name-only", "--no-renames", "-z", "--", "."])
 
 		return new Set([...files, ...staged])
 	} catch {
@@ -165,7 +156,7 @@ export const readProject = (options: IOptions, start: number) => {
 	}
 
 	const baseline = options.since ? readBaseline(options.since, root) : undefined
-	const useGit = options.changed && !baseline
+	const useGit = (options.changed || options.affected) && !baseline
 	const changedFiles = useGit ? readChanged(root) : undefined
 	const timings = options.timings ? { setup: 0, style: 0, react: 0, data: 0, tsdoc: 0, graph: 0 } : undefined
 	const requested =
@@ -224,6 +215,19 @@ export const readProject = (options: IOptions, start: number) => {
 
 		if (selectedByChanges) {
 			selected.add(file)
+		}
+	}
+
+	if (options.affected) {
+		const candidates = baseline ? Object.keys(baseline) : [...(changedFiles ?? [])]
+		const missing = candidates.some((file) => {
+			return !Object.hasOwn(files, file)
+		})
+
+		if (missing) {
+			for (const file of paths) {
+				selected.add(file)
+			}
 		}
 	}
 

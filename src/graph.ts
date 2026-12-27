@@ -207,6 +207,31 @@ const collectEntries = (contexts: Map<string, IContext>) => {
 }
 
 /**
+ * Включает прямых и транзитивных потребителей. Обход Set охватывает добавленные узлы
+ * один раз даже при цикле. Неполный граф требует проверки всего проекта.
+ */
+const expandConsumers = (graph: Map<string, IEdge[]>, selected: Set<string>, incomplete: boolean) => {
+	const incoming = new Map<string, Set<string>>()
+
+	for (const [file, edges] of graph) {
+		if (incomplete) {
+			selected.add(file)
+			continue
+		}
+		for (const { target } of edges) {
+			const owners = incoming.get(target) ?? new Set<string>()
+			owners.add(file)
+			incoming.set(target, owners)
+		}
+	}
+	for (const file of selected) {
+		for (const consumer of incoming.get(file) ?? []) {
+			selected.add(consumer)
+		}
+	}
+}
+
+/**
  * Строит граф локальных зависимостей всего проекта, запускает
  * выбранные проверки границ и циклов и возвращает неразрешённые пути.
  */
@@ -216,6 +241,7 @@ export const inspectGraph = (
 	selected: Set<string>,
 	options = optionsFor(root),
 	enabled?: ReadonlySet<TRule>,
+	affected = false,
 ) => {
 	if (enabled?.has("DSA-DATA-004") ?? true) {
 		inspectStructure(contexts)
@@ -304,6 +330,10 @@ export const inspectGraph = (
 
 	for (const check of boundaries) {
 		check()
+	}
+
+	if (affected) {
+		expandConsumers(graph, selected, unresolved.length > 0)
 	}
 
 	if (checkCycles) {

@@ -14,6 +14,7 @@ const help = [
 	"  --exclude ID[,ID]              Исключить правила",
 	"  --explain ID                   Назначение, источник и рекомендация",
 	"  --summary                      Статистика без списка замечаний",
+	"  --affected                    Изменённые файлы и их потребители",
 	"  --changed                     Изменённые файлы Git и новые файлы",
 	"  --compare before.json           Изменения диагностик полного отчёта (agent, json)",
 	"  --since previous.json         Сравнение с отчётом вместо Git",
@@ -71,6 +72,7 @@ const readArguments = () => {
 			exclude: { type: "string", multiple: true },
 			explain: { type: "string" },
 			summary: { type: "boolean" },
+			affected: { type: "boolean" },
 			changed: { type: "boolean" },
 			compare: { type: "string" },
 			since: { type: "string" },
@@ -154,6 +156,7 @@ const parseCommand = () => {
 		values.path !== undefined ||
 		values.layer !== undefined ||
 		values.changed ||
+		values.affected ||
 		values.fix ||
 		values["fix-dry-run"]
 	const invalidCompare = compareMode && incompatibleCompare
@@ -309,6 +312,7 @@ const main = () => {
 		fixDryRun: values["fix-dry-run"],
 		root,
 		changed: values.changed,
+		affected: values.affected,
 		since: values.since,
 		fix: values.fix,
 	})
@@ -319,7 +323,11 @@ const main = () => {
 		report.status = "failed"
 	}
 	const limited = values.changed || values.since || values.path !== undefined || values.layer
-	const selection = limited ? "subset" : "project"
+	let selection = limited ? "subset" : "project"
+
+	if (values.affected) {
+		selection = "affected"
+	}
 	const comparison = values.compare ? compare(values.compare, report) : undefined
 	const delta = comparison?.available ? { available: true, ...comparison.totals } : comparison
 
