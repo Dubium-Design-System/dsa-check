@@ -14,6 +14,7 @@ const help = [
 	"  --exclude ID[,ID]              Исключить правила",
 	"  --explain ID                   Назначение, источник и рекомендация",
 	"  --summary                      Статистика без списка замечаний",
+	"  --local-settings              Снимок настроек для локальной сверки с --format agent --summary",
 	"  --affected                    Изменённые файлы и их потребители",
 	"  --changed                     Изменённые файлы Git и новые файлы",
 	"  --compare before.json           Изменения диагностик полного отчёта (agent, json)",
@@ -72,6 +73,7 @@ const readArguments = () => {
 			exclude: { type: "string", multiple: true },
 			explain: { type: "string" },
 			summary: { type: "boolean" },
+			"local-settings": { type: "boolean" },
 			affected: { type: "boolean" },
 			changed: { type: "boolean" },
 			compare: { type: "string" },
@@ -163,6 +165,22 @@ const parseCommand = () => {
 
 	if (invalidCompare) {
 		throw new Error("Для --compare выберите полный запуск --format agent или json без правок.")
+	}
+
+	const incompatibleSettings =
+		values.format !== "agent" ||
+		!values.summary ||
+		values.fix ||
+		values.compare ||
+		values.affected ||
+		values.changed ||
+		values.path !== undefined ||
+		values.layer ||
+		values.since
+	const invalidSettings = values["local-settings"] && incompatibleSettings
+
+	if (invalidSettings) {
+		throw new Error("--local-settings требует полной проверки --format agent --summary без записи.")
 	}
 
 	const page = seen.has("offset") || seen.has("limit")
@@ -335,7 +353,8 @@ const main = () => {
 			values,
 			comparison?.changes,
 		)
-		console.log(JSON.stringify({ ...data, delta }))
+		const settings = values["local-settings"] ? report.settings : undefined
+		console.log(JSON.stringify({ ...data, delta, settings }))
 	} else {
 		const detail = comparison?.available
 			? { ...delta, resolvedIds: comparison.resolved, changes: Object.fromEntries(comparison.changes) }

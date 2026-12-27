@@ -75,3 +75,17 @@ test("Agent details exclude literals, identifiers and custom tags from diagnosti
 		assert.ok(result.stdout.length < 2000)
 	}
 })
+
+test("Settings are opt-in metadata for a local read-only project check", (t) => {
+	const { run } = fixture(t, { "a.ts": "export {}", "tsconfig.json": "{}" })
+	const args = ["--format", "agent", "--summary"]
+	const summary = JSON.parse(run(...args).stdout)
+	assert.equal(summary.settings, undefined)
+	const { settings, ...other } = JSON.parse(run(...args, "--local-settings").stdout)
+	assert.deepEqual(other, summary)
+	assert.match(settings["tsconfig.json"], /^[a-f0-9]{64}$/)
+	for (const extra of [["--fix"], ["--affected"], ["--path", "a.ts"]]) {
+		assert.equal(run(...args, "--local-settings", ...extra).status, 2)
+	}
+	assert.equal(run("--format", "agent", "--local-settings").status, 2)
+})
