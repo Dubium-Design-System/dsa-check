@@ -1,7 +1,7 @@
 import ts from "typescript"
 import { detailsFor } from "./diagnostic.js"
 
-export const version = "0.11.0"
+export const version = "0.11.1"
 export const documents: Record<string, string> = {
 	"workflow/code-style.md": "44693595e71efe727c34df9876229c95fe208fdc137497a3c1c0852f711a46e6",
 	"layers/components/readability.md": "fe812e0c3ff8543fffb3589cad59f1d25416119405238c1807dc4808cfcbfd05",
